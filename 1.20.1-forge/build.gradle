@@ -48,10 +48,18 @@ minecraft {
 repositories {
     mavenCentral()
     maven { url = "https://maven.minecraftforge.net/" }
+    // Mekanism 只用于编译期分析 mixin 目标（生成 official -> SRG 的 refmap），运行时是可选的。
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:1.20.1-47.3.0"
+    // 可选集成的编译期依赖：Mekanism 1.20.1（Modrinth 版本号 10.4.16.80）。
+    // 不打包进 jar；没有装 Mekanism 时 mixin 插件会跳过餐壶的 mixin。
+    compileOnly fg.deobf('maven.modrinth:mekanism:10.4.16.80')
     // Mixin annotation processor: builds tech_helper.refmap.json from the official mappings.
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
