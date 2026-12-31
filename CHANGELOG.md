@@ -3,6 +3,9 @@
 ## [1.2.0] - 2026-12-31
 
 - New config option `features.canteenFoodNutrition` to tune when the feeding upgrade starts using the canteen.
+- New config option `features.enableFastMekanismItemOutput` (default `true`): all Mekanism machines eject items every tick
+  (same per-ejection amount as Mekanism's own `outputItems()`), via a `TileComponentEjector` mixin on both loaders.
+- NeoForge 1.21.1 now ships its own mixin config (`tech_helper.mixins.json`, `[[mixins]]` in neoforge.mods.toml).
 
 ## [1.1.0] - 2026-12-31
 

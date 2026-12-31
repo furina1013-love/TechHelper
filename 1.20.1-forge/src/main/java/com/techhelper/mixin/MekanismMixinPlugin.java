@@ -7,18 +7,19 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
- * Applies the Mekanism canteen mixin only when Mekanism is installed, so the mod keeps working
- * (and never fails to load) on packs without Mekanism. Uses a class-resource lookup instead of
- * {@code Class.forName} to avoid loading a mixin target before the mixin transformer runs.
+ * Applies the Mekanism mixins only when Mekanism is installed, so the mod keeps working (and never
+ * fails to load) on packs without Mekanism. Every target under {@code mekanism.*} is gated on a
+ * class-resource lookup instead of {@code Class.forName} (loading a mixin target before the mixin
+ * transformer runs would throw).
  */
-public final class CanteenMixinPlugin implements IMixinConfigPlugin {
-    private static final String CANTEEN_TARGET = "mekanism.common.item.gear.ItemCanteen";
+public final class MekanismMixinPlugin implements IMixinConfigPlugin {
+    private static final String MEKANISM_PREFIX = "mekanism.";
     private boolean mekanismPresent;
 
     @Override
     public void onLoad(String mixinPackage) {
-        String resource = CANTEEN_TARGET.replace('.', '/') + ".class";
-        mekanismPresent = CanteenMixinPlugin.class.getClassLoader().getResource(resource) != null;
+        mekanismPresent = MekanismMixinPlugin.class.getClassLoader()
+                .getResource("mekanism/common/tile/component/TileComponentEjector.class") != null;
     }
 
     @Override
@@ -28,7 +29,7 @@ public final class CanteenMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (CANTEEN_TARGET.equals(targetClassName)) {
+        if (targetClassName.startsWith(MEKANISM_PREFIX)) {
             return mekanismPresent;
         }
         return true;

@@ -16,13 +16,17 @@ repositories {
         }
         maven { url = 'https://bmclapi2.bangbang93.com/maven' }
     }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
     mavenCentral()
 }
 
 dependencies {
-    // All optional mod integrations are data-driven / registry-id based or guarded by class-resource
-    // lookups, so there are deliberately no compileOnly dependencies on Flux Networks, Mekanism or
-    // Sophisticated Core here.
+    // Optional integration compile-time only: Mekanism 1.21.1 is needed to target TileComponentEjector
+    // with the mixin (the mixin plugin skips it when Mekanism is absent at runtime). Not bundled.
+    compileOnly 'maven.modrinth:mekanism:10.7.19.85'
 }
 
 version = mod_version

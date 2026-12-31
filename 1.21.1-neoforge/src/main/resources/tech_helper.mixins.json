@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.techhelper.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.techhelper.mixin.MekanismMixinPlugin",
+  "mixins": [
+    "EjectorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

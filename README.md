@@ -34,7 +34,16 @@ Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 �
 - 使用方式：把餐壶放进喂食升级的过滤槽（或按升级设置匹配），背包里放足营养膏的餐壶即可自动喂食。
 - 用合成的 nutrition 值只是给喂食升级判断时机：`HALF` 档按 `canteenFoodNutrition / 2` 的饥饿缺口开始喂（默认 20 → 缺口 ≥ 10 时喂），`ANY` 档随时喂；餐壶一次喝到饱的机制不变。
 
-### 3. 配置开关（`config/tech_helper-common.toml`）
+### 3. Mekanism 机器每 tick 输出物品（默认开启）
+
+Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickServer()` 里 `tickDelay` 归零才调用一次 `outputItems()`，输出后重新设为 10（1.21.1 是 `TICKS_PER_HALF_SECOND`），也就是约 10 tick 才尝试输出一次。本模组在 `tickServer()` 头部把计数器清零，让**所有** Mekanism 机器（本体 / 工厂 / 附属）每 tick 都尝试输出一次。
+
+- 每次输出量不变：仍由 Mekanism 自己的 `outputItems()` 按输出槽、目标容器容量和传输请求决定（和原版一次弹出的量完全一样），只是频率从约 10 tick 一次变成每 tick 一次。
+- 只影响物品（ITEM）输出；化学/流体/能量输出本来就用各自的速率配置，不受影响。
+- 用配置 `features.enableFastMekanismItemOutput`（默认 `true`）关闭后恢复原版节奏。
+- 1.20.1 与 1.21.1 各有一个 `EjectorMixin`，由 mixin 插件在检测到 Mekanism 时才应用。
+
+### 4. 配置开关（`config/tech_helper-common.toml`）
 
 只改本模组自己的行为，不动 Flux Networks / Mekanism / 精妙核心的配置文件；也仍然可以用数据包 / KubeJS 覆盖或删除配方（配方 ID `tech_helper:flux_dust_crafting`）。
 
@@ -43,6 +52,7 @@ Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 �
 | `features.enableFluxDustCrafting` | `true` | 是否加载通量粉尘工作台配方（配方里的 `tech_helper:config_enabled` 条件读取它） |
 | `features.enableCanteenFeedingBridge` | `true` | 是否启用餐壶 → 喂食升级的食物视图桥接（关掉后餐壶恢复原样） |
 | `features.canteenFoodNutrition` | `20` | 餐壶合成食物视图的 nutrition（1–40）。喂食升级的 HALF 档按 `nutrition / 2` 的饥饿缺口开始喂 |
+| `features.enableFastMekanismItemOutput` | `true` | 所有 Mekanism 机器每 tick 尝试输出一次物品（每次输出量仍按 Mekanism 的 `outputItems()`） |
 
 配置未加载时开关按 `true` 处理，未知选项也按 `true`，不会让配方包加载报错。
 

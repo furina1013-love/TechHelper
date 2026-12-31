@@ -11,6 +11,10 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 description="${mod_description}"
 
+# Mixin config: only the Mekanism ejector mixin, gated by MekanismMixinPlugin (skipped without Mekanism).
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"

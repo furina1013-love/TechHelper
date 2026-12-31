@@ -2,6 +2,12 @@
 
 ## New
 
+- Config option `features.enableFastMekanismItemOutput` (default `true`): every Mekanism machine now tries to
+  eject items once per tick instead of once every 10 ticks (mixin on `TileComponentEjector`, zeroing its
+  private `tickDelay` at the head of `tickServer()`). The amount per ejection is untouched - `outputItems()`
+  still pushes what Mekanism itself would push; chemical/fluid/energy eject rates are not affected.
+  Disable it in `config/tech_helper-common.toml` to restore Mekanism's default 10-tick cadence.
+
 - Config option `features.canteenFoodNutrition` (1-40, default 20): nutrition of the synthetic food view
   the feeding upgrade sees for the Mekanism Canteen. The upgrade's HALF setting feeds once missing hunger
   reaches `nutrition / 2` (default 10); ANY ignores it. Mekanism still decides how much the canteen feeds.

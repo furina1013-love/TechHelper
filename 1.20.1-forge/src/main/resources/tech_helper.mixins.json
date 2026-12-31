@@ -3,11 +3,12 @@
   "minVersion": "0.8",
   "package": "com.techhelper.mixin",
   "compatibilityLevel": "JAVA_17",
-  "plugin": "com.techhelper.mixin.CanteenMixinPlugin",
+  "plugin": "com.techhelper.mixin.MekanismMixinPlugin",
   "refmap": "tech_helper.refmap.json",
   "mixins": [
     "ItemMixin",
-    "ItemCanteenMixin"
+    "ItemCanteenMixin",
+    "EjectorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

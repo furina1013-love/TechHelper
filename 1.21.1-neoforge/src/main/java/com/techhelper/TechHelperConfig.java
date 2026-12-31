@@ -11,6 +11,7 @@ public final class TechHelperConfig {
     private static final ModConfigSpec.BooleanValue ENABLE_FLUX_DUST_RECIPE;
     private static final ModConfigSpec.BooleanValue ENABLE_CANTEEN_BRIDGE;
     private static final ModConfigSpec.IntValue CANTEEN_FOOD_NUTRITION;
+    private static final ModConfigSpec.BooleanValue ENABLE_FAST_MEKANISM_ITEM_OUTPUT;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -24,6 +25,9 @@ public final class TechHelperConfig {
         CANTEEN_FOOD_NUTRITION = builder
                 .comment("Synthetic nutrition (1-40, default 20) of the canteen's food view. The feeding upgrade uses it to decide when to feed: HALF feeds once missing hunger reaches nutrition / 2.")
                 .defineInRange("canteenFoodNutrition", 20, 1, 40);
+        ENABLE_FAST_MEKANISM_ITEM_OUTPUT = builder
+                .comment("Make every Mekanism machine try to eject its items once per tick instead of once every 10 ticks. The amount per ejection stays exactly what Mekanism itself would push.")
+                .define("enableFastMekanismItemOutput", true);
         builder.pop();
         SPEC = builder.build();
     }
@@ -40,6 +44,7 @@ public final class TechHelperConfig {
             return switch (option) {
                 case "flux_dust_crafting" -> ENABLE_FLUX_DUST_RECIPE.get();
                 case "canteen_feeding_bridge" -> ENABLE_CANTEEN_BRIDGE.get();
+                case "fast_mekanism_item_output" -> ENABLE_FAST_MEKANISM_ITEM_OUTPUT.get();
                 default -> true;
             };
         } catch (RuntimeException ex) {
@@ -49,6 +54,14 @@ public final class TechHelperConfig {
 
     public static boolean canteenBridgeEnabled() {
         return isFeatureEnabled("canteen_feeding_bridge");
+    }
+
+    public static boolean fastMekanismItemOutput() {
+        try {
+            return ENABLE_FAST_MEKANISM_ITEM_OUTPUT.get();
+        } catch (RuntimeException ex) {
+            return true;
+        }
     }
 
     public static int canteenFoodNutrition() {
