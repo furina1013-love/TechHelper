@@ -14,6 +14,11 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  */
 public final class MekanismMixinPlugin implements IMixinConfigPlugin {
     private static final String MEKANISM_PREFIX = "mekanism.";
+    /** Mixins that target vanilla classes but only make sense with Mekanism installed. */
+    private static final java.util.Set<String> MEKANISM_ONLY_MIXINS = java.util.Set.of(
+            "com.techhelper.mixin.ItemMixin",
+            "com.techhelper.mixin.ItemCanteenMixin",
+            "com.techhelper.mixin.EjectorMixin");
     private boolean mekanismPresent;
 
     @Override
@@ -29,7 +34,7 @@ public final class MekanismMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (targetClassName.startsWith(MEKANISM_PREFIX)) {
+        if (targetClassName.startsWith(MEKANISM_PREFIX) || MEKANISM_ONLY_MIXINS.contains(mixinClassName)) {
             return mekanismPresent;
         }
         return true;

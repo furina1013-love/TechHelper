@@ -17,7 +17,7 @@ Sophisticated Backpacks feeding upgrade can actually use.
 ### 1. 通量粉尘：工作台配方（Flux Networks 可选）
 
 - 8 个红石粉围住 1 个黑曜石 → 8 个 `fluxnetworks:flux_dust`；**黑曜石不消耗**，合成后留在格子里。
-- 走自定义配方类型 `tech_helper:flux_dust_crafting`（其余字段与原版有序配方相同），JEI / REI / EMI 可直接看到。
+- 走自定义配方类型 `tech_helper:flux_dust_crafting`，但配方类直接继承原版 `ShapedRecipe`：配方书（点击自动摆料）按 3×3 形状摆放，JEI / REI / EMI 按有序配方显示。
 - 对应 Flux Networks 需要「基岩 + 黑曜石 + 丢红石」的露天配方（[issue #586](https://github.com/SonarSonic/Flux-Networks/issues/586) 请求更简单的获取方式，[WIKI](https://github.com/SonarSonic/Flux-Networks/wiki/Getting-Started)）。
 
 ### 2. Mekanism 餐壶 × 精妙背包喂食升级（两者都可选）
@@ -65,7 +65,13 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 
 配置未加载时开关按 `true` 处理，未知选项也按 `true`，不会让配方包加载报错。
 
-### 可选依赖
+#### 已知限制
+
+- 餐壶桥接让 `mekanism:canteen` 在所有模组眼里都算「食物」（带合成 nutrition），其它按食物属性判断的模组（如 Diet 类）也会把它当食物看待；关掉 `features.enableCanteenFeedingBridge` 即可恢复原样。
+- 1.20.1 的餐壶开关与 nutrition 在运行时读取，改配置重载即可生效；**1.21.1 的 `minecraft:food` 组件是在注册阶段一次性加上的**，改 `enableCanteenFeedingBridge` 或 `canteenFoodNutrition` 后需要重启游戏才生效。
+- 1.21.1 的「每 tick 输出」只改 `tickServer()` 里的 `tickDelay`，不改每次输出量；如果目标容器每 tick 只接收一次，实际吞吐以容器为准。
+
+## 可选依赖
 
 Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 
@@ -82,21 +88,19 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.3.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.3.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.4.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.4.0.jar
 ```
 
 ## 验证 / Testing
 
 进游戏后可先用 `/techhelper status` 确认依赖检测与开关状态，再按 [docs/testing.md](docs/testing.md) 逐项验证。
 
-进游戏的手动验证步骤见 [docs/testing.md](docs/testing.md)。
-
 ## 拉取成品 / Pull built jars
 
 ```sh
 python3 tools/pull_release.py            # 拉取 latest release 到 dist/
-python3 tools/pull_release.py v1.3.0     # 拉取指定 tag
+python3 tools/pull_release.py v1.4.0     # 拉取指定 tag
 ```
 
 脚本用 GitHub Release API 下载两个 jar 并写 `dist/SHA256SUMS.txt`（凭据读 `../_private/tokens/githubtoken.txt` 或环境变量 `GITHUB_TOKEN`）。`dist/` 不入库。

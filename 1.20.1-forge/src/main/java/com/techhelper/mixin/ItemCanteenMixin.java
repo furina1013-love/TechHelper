@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * 1.20.1's canteen returns {@code InteractionResultHolder.success} from {@code use()}, while the
  * Sophisticated Backpacks feeding upgrade only accepts {@code InteractionResult.CONSUME}. When the
  * canteen is actually drinkable we return {@code consume} instead (same threshold and hunger check
- * as Mekanism). Applied only when Mekanism is installed, see {@link CanteenMixinPlugin}.
+ * as Mekanism). Applied only when Mekanism is installed, see {@link MekanismMixinPlugin}.
  */
 @Mixin(targets = "mekanism.common.item.gear.ItemCanteen")
 public abstract class ItemCanteenMixin {

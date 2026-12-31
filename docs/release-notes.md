@@ -1,3 +1,23 @@
+# Tech Helper 1.4.0
+
+## Improvements
+
+- Flux Dust recipe now extends the vanilla `ShapedRecipe` instead of wrapping it by hand: the recipe book
+  places it as a 3x3 shape and JEI/REI/EMI display it as a shaped recipe (previously the recipe book treated
+  it as a 1x1 recipe).
+- The non-consumed catalyst is taken from the recipe's centre ingredient instead of a hardcoded obsidian
+  check, so datapack overrides that change the centre item keep that item.
+- The synthetic canteen `FoodProperties` is cached per nutrition value instead of being rebuilt on every
+  lookup.
+- The Mekanism mixin plugin also skips the canteen-only `Item` mixin when Mekanism is absent.
+- Forge build takes its version from `gradle.properties` (`mod_version`) instead of a second hardcoded copy.
+
+## Docs
+
+- Corrected the config reload notes: on 1.21.1 the `minecraft:food` component is applied at registration,
+  so changing `enableCanteenFeedingBridge` or `canteenFoodNutrition` needs a game restart.
+- Added a recipe-book placement check and datapack-override note to `docs/testing.md`.
+
 # Tech Helper 1.3.0
 
 ## New

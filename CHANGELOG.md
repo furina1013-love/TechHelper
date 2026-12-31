@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0] - 2026-12-31
+
+- Flux Dust recipe extends `ShapedRecipe` (recipe book places it as 3x3, JEI shows it as shaped).
+- Catalyst is read from the recipe's centre ingredient instead of a hardcoded obsidian check.
+- Cached canteen `FoodProperties`; mixin plugin skips canteen-only mixins without Mekanism.
+- Forge version now comes from `mod_version`; docs corrected for 1.21.1 config reload behaviour.
+
 ## [1.3.0] - 2026-12-31
 
 - Added read-only `/techhelper status` diagnostics command (both loaders).

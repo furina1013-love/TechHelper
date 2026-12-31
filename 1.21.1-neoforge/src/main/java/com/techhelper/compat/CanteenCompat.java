@@ -14,14 +14,22 @@ import net.minecraft.world.food.FoodProperties;
  * actually feeds.
  */
 public final class CanteenCompat {
+    private static int cachedNutrition = Integer.MIN_VALUE;
+    private static FoodProperties cachedFood;
+
     private CanteenCompat() {
     }
 
     /** Synthetic food view of the canteen (no saturation: Mekanism handles the feeding). */
     public static FoodProperties foodProperties() {
-        return new FoodProperties.Builder()
-                .nutrition(TechHelperConfig.canteenFoodNutrition())
-                .saturationModifier(0.0F)
-                .build();
+        int nutrition = TechHelperConfig.canteenFoodNutrition();
+        if (cachedFood == null || cachedNutrition != nutrition) {
+            cachedNutrition = nutrition;
+            cachedFood = new FoodProperties.Builder()
+                    .nutrition(nutrition)
+                    .saturationModifier(0.0F)
+                    .build();
+        }
+        return cachedFood;
     }
 }

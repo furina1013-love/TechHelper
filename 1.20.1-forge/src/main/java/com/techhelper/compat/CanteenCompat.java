@@ -15,7 +15,7 @@ import net.minecraftforge.fluids.FluidUtil;
  * <p>Mekanism's canteen is a fluid container, not an item with {@code FoodProperties}, and its
  * {@code use()} returns {@code InteractionResultHolder.success}. The feeding upgrade requires both
  * a non-null food view and {@code InteractionResult.CONSUME}, so we expose a synthetic food view
- * (nutrition 20) and turn the result into {@code consume} when the canteen can actually be drunk.
+ * (nutrition configurable, default 20) and turn the result into {@code consume} when the canteen can actually be drunk.
  * Nothing here touches Mekanism classes directly: the item is matched by registry id, so Mekanism
  * stays an optional dependency.
  */
@@ -24,15 +24,23 @@ public final class CanteenCompat {
     /** Mekanism's own {@code use()} threshold (50 mB of Nutritional Paste per use start). */
     private static final int PASTE_PER_USE = 50;
 
+    private static int cachedNutrition = Integer.MIN_VALUE;
+    private static FoodProperties cachedFood;
+
     private CanteenCompat() {
     }
 
     /** Synthetic food view; nutrition is configurable (default 20 = a full hunger bar). */
     public static FoodProperties foodProperties() {
-        return new FoodProperties.Builder()
-                .nutrition(TechHelperConfig.canteenFoodNutrition())
-                .saturationMod(0.0F)
-                .build();
+        int nutrition = TechHelperConfig.canteenFoodNutrition();
+        if (cachedFood == null || cachedNutrition != nutrition) {
+            cachedNutrition = nutrition;
+            cachedFood = new FoodProperties.Builder()
+                    .nutrition(nutrition)
+                    .saturationMod(0.0F)
+                    .build();
+        }
+        return cachedFood;
     }
 
     public static boolean isCanteen(Item item) {
