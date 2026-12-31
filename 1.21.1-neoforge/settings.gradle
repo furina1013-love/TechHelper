@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        // Sandbox fallback mirror; on GitHub Actions gradlePluginPortal is enough.
+        maven { url = 'https://bmclapi2.bangbang93.com/maven' }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = "tech_helper"

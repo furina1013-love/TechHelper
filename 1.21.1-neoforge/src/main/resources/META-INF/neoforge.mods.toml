@@ -1,0 +1,45 @@
+# NeoForge 1.21.1 metadata. Placeholders are expanded by build.gradle from gradle.properties.
+modLoader="javafml"
+loaderVersion="[4,)"
+license="${mod_license}"
+issueTrackerURL="https://github.com/furina1013-love/TechHelper/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description="${mod_description}"
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="${neo_version_range}"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+
+# Optional integrations only: recipes are gated by neoforge:mod_loaded + neoforge:item_exists,
+# and the canteen food component is only added when the mekanism mod is loaded.
+[[dependencies.${mod_id}]]
+modId="fluxnetworks"
+type="optional"
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="mekanism"
+type="optional"
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="sophisticatedcore"
+type="optional"
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"

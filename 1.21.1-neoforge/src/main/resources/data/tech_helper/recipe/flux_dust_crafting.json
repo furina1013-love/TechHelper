@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "fluxnetworks" },
+    { "type": "neoforge:item_exists", "item": "fluxnetworks:flux_dust" }
+  ],
+  "type": "tech_helper:flux_dust_crafting",
+  "pattern": [
+    "RRR",
+    "ROR",
+    "RRR"
+  ],
+  "key": {
+    "R": { "item": "minecraft:redstone" },
+    "O": { "item": "minecraft:obsidian" }
+  },
+  "result": { "id": "fluxnetworks:flux_dust" }
+}

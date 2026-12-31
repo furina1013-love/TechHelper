@@ -1,0 +1,50 @@
+package com.techhelper.compat;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fluids.FluidUtil;
+
+/**
+ * Mekanism Canteen support for the Sophisticated Backpacks feeding upgrade (Forge 1.20.1).
+ *
+ * <p>Mekanism's canteen is a fluid container, not an item with {@code FoodProperties}, and its
+ * {@code use()} returns {@code InteractionResultHolder.success}. The feeding upgrade requires both
+ * a non-null food view and {@code InteractionResult.CONSUME}, so we expose a synthetic food view
+ * (nutrition 20) and turn the result into {@code consume} when the canteen can actually be drunk.
+ * Nothing here touches Mekanism classes directly: the item is matched by registry id, so Mekanism
+ * stays an optional dependency.
+ */
+public final class CanteenCompat {
+    private static final ResourceLocation CANTEEN_ID = new ResourceLocation("mekanism", "canteen");
+    /** Mekanism's own {@code use()} threshold (50 mB of Nutritional Paste per use start). */
+    private static final int PASTE_PER_USE = 50;
+
+    /** Synthetic food view: a full canteen can restore up to the whole hunger bar. */
+    public static final FoodProperties CANTEEN_FOOD = new FoodProperties.Builder()
+            .nutrition(20)
+            .saturationMod(0.0F)
+            .build();
+
+    private CanteenCompat() {
+    }
+
+    public static boolean isCanteen(Item item) {
+        return CANTEEN_ID.equals(BuiltInRegistries.ITEM.getKey(item));
+    }
+
+    public static boolean isCanteen(ItemStack stack) {
+        return isCanteen(stack.getItem());
+    }
+
+    /** Mirrors the condition in {@code ItemCanteen.use}: not creative, hungry and enough paste. */
+    public static boolean canDrink(Player player, ItemStack stack) {
+        if (!isCanteen(stack) || player.isCreative() || !player.canEat(false)) {
+            return false;
+        }
+        return FluidUtil.getFluidContained(stack).map(fluid -> fluid.getAmount()).orElse(0) >= PASTE_PER_USE;
+    }
+}

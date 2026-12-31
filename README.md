@@ -1,0 +1,67 @@
+# Tech Helper · 科技辅助
+
+[![build](https://github.com/furina1013-love/TechHelper/actions/workflows/build.yml/badge.svg)](https://github.com/furina1013-love/TechHelper/actions/workflows/build.yml)
+
+给科技模组体验打点小补丁的轻量辅助模组：随手能做的通量粉尘，以及让精妙背包的喂食升级真正认得 Mekanism 的餐壶。
+
+Small quality-of-life companion for tech mods: craftable Flux Dust and a Mekanism Canteen that the
+Sophisticated Backpacks feeding upgrade can actually use.
+
+| 版本 / Build | 加载器 / Loader | Minecraft | Java |
+|---|---|---|---|
+| [1.20.1-forge](1.20.1-forge/) | Forge 47.3.0 | 1.20.1 | 17 |
+| [1.21.1-neoforge](1.21.1-neoforge/) | NeoForge 21.1.248+ | 1.21.1 | 21 |
+
+## 功能 / Features
+
+### 1. 通量粉尘：工作台配方（Flux Networks 可选）
+
+- 8 个红石粉围住 1 个黑曜石 → 1 个 `fluxnetworks:flux_dust`；**黑曜石不消耗**，合成后留在格子里。
+- 走自定义配方类型 `tech_helper:flux_dust_crafting`（其余字段与原版有序配方相同），JEI / REI / EMI 可直接看到。
+- 对应 Flux Networks 需要「基岩 + 黑曜石 + 丢红石」的露天配方（[issue #586](https://github.com/SonarSonic/Flux-Networks/issues/586) 请求更简单的获取方式，[WIKI](https://github.com/SonarSonic/Flux-Networks/wiki/Getting-Started)）。
+
+### 2. 通量粉尘：熔炉配方（Flux Networks 可选）
+
+- `minecraft:redstone` 烧成 `fluxnetworks:flux_dust`（200 tick，0.1 经验），对应 #586 里提到的旧版烧炼配方。
+
+### 3. Mekanism 餐壶 × 精妙背包喂食升级（两者都可选）
+
+精妙背包的喂食升级只认「有食物属性且 `use()` 返回 `CONSUME`」的物品（源码：Sophisticated Core `FeedingUpgradeWrapper`）；
+Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 里 `use()` 返回 `success`，所以升级既不会把它放进过滤槽，也不会拿它喂食
+（[Sophisticated Backpacks #630](https://github.com/P3pp3rF1y/SophisticatedBackpacks/issues/630) 的作者明确表示不会为此做专门适配）。本模组补上这层桥接：
+
+- **1.20.1 Forge**（mixin，仅当检测到 Mekanism 时应用）：
+  - 给餐壶挂一个合成食物视图（nutrition 20）→ 喂食升级的「是否食物」「何时喂」「过滤槽允许哪些物品」判断都通过；
+  - 餐壶可饮用时把 `use()` 的返回值改成 `InteractionResult.CONSUME`；
+  - 实际喂食仍由 Mekanism 自己的 `finishUsingItem` 完成（按营养膏量扣流体、按玩家饥饿值喂食），营养膏没被真正消耗不掉。
+- **1.21.1 NeoForge**（不需要 mixin）：给 `mekanism:canteen` 加上默认的 `minecraft:food` 数据组件；1.21.1 的 Mekanism `use()` 本来就在可饮用时返回 `CONSUME`。
+- 使用方式：把餐壶放进喂食升级的过滤槽（或按升级设置匹配），背包里放足营养膏的餐壶即可自动喂食。
+- 用合成的 nutrition 值只是给喂食升级判断时机：`HALF` 档在饥饿缺口 ≥ 10（即鸡腿 ≤ 10）时开始喂，`ANY` 档随时喂；餐壶一次喝到饱的机制不变。
+
+### 可选依赖
+
+Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
+
+- 配方 JSON 都带 `forge:mod_loaded` + `forge:item_exists`（1.20.1）/ `neoforge:mod_loaded` + `neoforge:item_exists`（1.21.1）条件，没有对应模组时直接跳过，不报错、不影响配方包加载；
+- 餐壶桥接在 1.20.1 用 mixin 插件检查类资源、在 1.21.1 用 `ModList.isLoaded("mekanism")` + 注册表查找，没装 Mekanism 就不启用；
+- `mods.toml` / `neoforge.mods.toml` 中这些模组只声明为 optional，不要求版本，也不会强行安排加载顺序。
+
+## 构建 / Build
+
+构建在 **GitHub Actions** 上跑（[.github/workflows/build.yml](.github/workflows/build.yml)）：矩阵分别构建两版并把 jar 作为 artifact 上传；打 `v*` tag 时自动建 Release，附两个 jar：
+`tech_helper-<ver>-mc1.20.1-forge.jar`、`tech_helper-<ver>-mc1.21.1-neoforge.jar`。
+
+本地手动构建（可选）：
+
+```sh
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.0.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.0.0.jar
+```
+
+## 调研记录 / Research
+
+细节与来源见 [docs/research-notes.md](docs/research-notes.md)。
+
+## License
+
+MIT
