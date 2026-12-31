@@ -24,7 +24,7 @@ public abstract class ItemMixin {
     @Inject(method = "getFoodProperties", at = @At("HEAD"), cancellable = true)
     private void techhelper$getFoodProperties(CallbackInfoReturnable<FoodProperties> cir) {
         if (CanteenCompat.isCanteen((Item) (Object) this)) {
-            cir.setReturnValue(CanteenCompat.CANTEEN_FOOD);
+            cir.setReturnValue(CanteenCompat.foodProperties());
         }
     }
 }

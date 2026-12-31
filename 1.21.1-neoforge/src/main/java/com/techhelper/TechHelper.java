@@ -52,7 +52,7 @@ public class TechHelper {
         if (canteen == null) {
             return;
         }
-        event.modify(canteen, builder -> builder.set(DataComponents.FOOD, CanteenCompat.CANTEEN_FOOD));
+        event.modify(canteen, builder -> builder.set(DataComponents.FOOD, CanteenCompat.foodProperties()));
         LOGGER.info("Exposed mekanism:canteen to food-aware upgrades (synthetic food component)");
     }
 }

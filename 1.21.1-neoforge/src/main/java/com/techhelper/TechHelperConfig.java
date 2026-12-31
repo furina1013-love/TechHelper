@@ -10,6 +10,7 @@ public final class TechHelperConfig {
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.BooleanValue ENABLE_FLUX_DUST_RECIPE;
     private static final ModConfigSpec.BooleanValue ENABLE_CANTEEN_BRIDGE;
+    private static final ModConfigSpec.IntValue CANTEEN_FOOD_NUTRITION;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -20,6 +21,9 @@ public final class TechHelperConfig {
         ENABLE_CANTEEN_BRIDGE = builder
                 .comment("Expose the Mekanism Canteen to food-aware upgrades (Sophisticated Backpacks feeding upgrade).")
                 .define("enableCanteenFeedingBridge", true);
+        CANTEEN_FOOD_NUTRITION = builder
+                .comment("Synthetic nutrition (1-40, default 20) of the canteen's food view. The feeding upgrade uses it to decide when to feed: HALF feeds once missing hunger reaches nutrition / 2.")
+                .defineInRange("canteenFoodNutrition", 20, 1, 40);
         builder.pop();
         SPEC = builder.build();
     }
@@ -45,5 +49,13 @@ public final class TechHelperConfig {
 
     public static boolean canteenBridgeEnabled() {
         return isFeatureEnabled("canteen_feeding_bridge");
+    }
+
+    public static int canteenFoodNutrition() {
+        try {
+            return CANTEEN_FOOD_NUTRITION.get();
+        } catch (RuntimeException ex) {
+            return 20;
+        }
     }
 }

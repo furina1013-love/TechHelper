@@ -32,7 +32,7 @@ Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 �
   - 实际喂食仍由 Mekanism 自己的 `finishUsingItem` 完成（按营养膏量扣流体、按玩家饥饿值喂食），营养膏没被真正消耗不掉。
 - **1.21.1 NeoForge**（不需要 mixin）：给 `mekanism:canteen` 加上默认的 `minecraft:food` 数据组件；1.21.1 的 Mekanism `use()` 本来就在可饮用时返回 `CONSUME`。
 - 使用方式：把餐壶放进喂食升级的过滤槽（或按升级设置匹配），背包里放足营养膏的餐壶即可自动喂食。
-- 用合成的 nutrition 值只是给喂食升级判断时机：`HALF` 档在饥饿缺口 ≥ 10（即鸡腿 ≤ 10）时开始喂，`ANY` 档随时喂；餐壶一次喝到饱的机制不变。
+- 用合成的 nutrition 值只是给喂食升级判断时机：`HALF` 档按 `canteenFoodNutrition / 2` 的饥饿缺口开始喂（默认 20 → 缺口 ≥ 10 时喂），`ANY` 档随时喂；餐壶一次喝到饱的机制不变。
 
 ### 3. 配置开关（`config/tech_helper-common.toml`）
 
@@ -42,6 +42,7 @@ Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 �
 |---|---|---|
 | `features.enableFluxDustCrafting` | `true` | 是否加载通量粉尘工作台配方（配方里的 `tech_helper:config_enabled` 条件读取它） |
 | `features.enableCanteenFeedingBridge` | `true` | 是否启用餐壶 → 喂食升级的食物视图桥接（关掉后餐壶恢复原样） |
+| `features.canteenFoodNutrition` | `20` | 餐壶合成食物视图的 nutrition（1–40）。喂食升级的 HALF 档按 `nutrition / 2` 的饥饿缺口开始喂 |
 
 配置未加载时开关按 `true` 处理，未知选项也按 `true`，不会让配方包加载报错。
 
@@ -62,8 +63,8 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.1.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.1.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.2.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.2.0.jar
 ```
 
 ## 验证 / Testing

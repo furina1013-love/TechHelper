@@ -1,5 +1,6 @@
 package com.techhelper.compat;
 
+import com.techhelper.TechHelperConfig;
 import net.minecraft.world.food.FoodProperties;
 
 /**
@@ -13,12 +14,14 @@ import net.minecraft.world.food.FoodProperties;
  * actually feeds.
  */
 public final class CanteenCompat {
-    /** Synthetic food view of the canteen (nutrition 20, no saturation: Mekanism handles the feeding). */
-    public static final FoodProperties CANTEEN_FOOD = new FoodProperties.Builder()
-            .nutrition(20)
-            .saturationModifier(0.0F)
-            .build();
-
     private CanteenCompat() {
+    }
+
+    /** Synthetic food view of the canteen (no saturation: Mekanism handles the feeding). */
+    public static FoodProperties foodProperties() {
+        return new FoodProperties.Builder()
+                .nutrition(TechHelperConfig.canteenFoodNutrition())
+                .saturationModifier(0.0F)
+                .build();
     }
 }

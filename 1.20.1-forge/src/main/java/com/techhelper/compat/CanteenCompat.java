@@ -24,13 +24,15 @@ public final class CanteenCompat {
     /** Mekanism's own {@code use()} threshold (50 mB of Nutritional Paste per use start). */
     private static final int PASTE_PER_USE = 50;
 
-    /** Synthetic food view: a full canteen can restore up to the whole hunger bar. */
-    public static final FoodProperties CANTEEN_FOOD = new FoodProperties.Builder()
-            .nutrition(20)
-            .saturationMod(0.0F)
-            .build();
-
     private CanteenCompat() {
+    }
+
+    /** Synthetic food view; nutrition is configurable (default 20 = a full hunger bar). */
+    public static FoodProperties foodProperties() {
+        return new FoodProperties.Builder()
+                .nutrition(TechHelperConfig.canteenFoodNutrition())
+                .saturationMod(0.0F)
+                .build();
     }
 
     public static boolean isCanteen(Item item) {

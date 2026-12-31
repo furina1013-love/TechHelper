@@ -1,3 +1,11 @@
+# Tech Helper 1.2.0
+
+## New
+
+- Config option `features.canteenFoodNutrition` (1-40, default 20): nutrition of the synthetic food view
+  the feeding upgrade sees for the Mekanism Canteen. The upgrade's HALF setting feeds once missing hunger
+  reaches `nutrition / 2` (default 10); ANY ignores it. Mekanism still decides how much the canteen feeds.
+
 # Tech Helper 1.1.0
 
 ## Changes

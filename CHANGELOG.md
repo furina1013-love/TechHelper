@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.0] - 2026-12-31
+
+- New config option `features.canteenFoodNutrition` to tune when the feeding upgrade starts using the canteen.
+
 ## [1.1.0] - 2026-12-31
 
 - Removed the redstone -> flux dust smelting recipe (possible conflicts with other furnace recipes).
