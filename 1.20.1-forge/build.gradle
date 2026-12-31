@@ -1,0 +1,97 @@
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        // 0.7.38: generates the official -> SRG refmap for Mixin (Forge production runtime uses SRG names).
+        classpath 'org.spongepowered:mixingradle:0.7.38'
+    }
+}
+
+plugins {
+    // Pinned 6.0.54 (MDK writes [6.0,6.2)); bump together with the pinned version matrix.
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+}
+
+apply plugin: 'org.spongepowered.mixin'
+
+version = "1.2.0"
+group = "com.techhelper"
+archivesBaseName = "tech_helper"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+    runs {
+        client {
+            workingDirectory project.file('run')
+        }
+        server {
+            workingDirectory project.file('run')
+        }
+        gameTestServer {
+            workingDirectory project.file('run')
+        }
+        data {
+            workingDirectory project.file('run')
+            args '--mod', mod_id, '--all'
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.minecraftforge.net/" }
+    // Mekanism 只用于编译期分析 mixin 目标（生成 official -> SRG 的 refmap），运行时是可选的。
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.3.0"
+    // 可选集成的编译期依赖：Mekanism 1.20.1（Modrinth 版本号 10.4.16.80）。
+    // 不打包进 jar；没有装 Mekanism 时 mixin 插件会跳过餐壶的 mixin。
+    compileOnly fg.deobf('maven.modrinth:mekanism:10.4.16.80')
+    // Mixin annotation processor: builds tech_helper.refmap.json from the official mappings.
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+mixin {
+    add sourceSets.main, "tech_helper.refmap.json"
+    config "tech_helper.mixins.json"
+}
+
+// mods.toml / pack.mcmeta placeholders are expanded by Gradle.
+def replaceProperties = [
+    minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+    forge_version: forge_version, forge_version_range: forge_version_range,
+    loader_version_range: loader_version_range,
+    mod_id: mod_id, mod_name: mod_name, mod_license: mod_license,
+    mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description,
+]
+
+processResources {
+    // Without declaring the inputs, changing only a version/description leaves the task up-to-date.
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties }
+}
+
+jar {
+    manifest {
+        attributes([
+            "Specification-Title": mod_id,
+            "Implementation-Version": project.version,
+            // Forge 1.16+ loads mixin configs listed in the MANIFEST MixinConfigs attribute.
+            "MixinConfigs": "tech_helper.mixins.json",
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
