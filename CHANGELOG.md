@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0] - 2026-12-31
+
+- Dynamic canteen food view: nutrition follows the remaining nutritional paste (min of config cap and
+  paste / Mekanism's mbPerFood); empty canteen is no longer food for the feeding upgrade.
+- New interface mixins on `IForgeItem#getFoodProperties` (1.20.1) and `IItemExtension#getFoodProperties` (1.21.1).
+- `canteenFoodNutrition` is now the cap of the dynamic value.
+
 ## [1.5.0] - 2026-12-31
 
 - Added mod logo (`icon.png` + `logoFile`).

@@ -28,13 +28,16 @@ Sophisticated Backpacks feeding upgrade can actually use.
 Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 里 `use()` 返回 `success`，所以升级既不会把它放进过滤槽，也不会拿它喂食
 （[Sophisticated Backpacks #630](https://github.com/P3pp3rF1y/SophisticatedBackpacks/issues/630) 的作者明确表示不会为此做专门适配）。本模组补上这层桥接：
 
+- **动态食物视图**（两版一致）：nutrition = `min(canteenFoodNutrition, 营养膏 mB / Mekanism 的 mbPerFood)`，也就是「这壶现在还能补多少点饥饿值」——Mekanism 默认 50 mB 一点饥饿值（换算值反射读取 Mekanism 的 `general.nutritionalPasteMBPerFood`，读不到时按 50 算），上限由配置封顶（默认 20）。营养膏越少 nutrition 越小，空壶 nutrition 为 0，喂食升级会直接把它当成「不是食物」。
+  - 喂食升级 `HALF` 档按 `nutrition / 2` 的饥饿缺口开始喂：满壶（封顶 20）→ 缺口 ≥ 10 才喂；只剩 500 mB（10 点）→ 缺口 ≥ 5 就喂；`ANY` 档随时喂。
+  - 实际吃多少仍由 Mekanism 自己的 `finishUsingItem` 按余量和饥饿值计算，本模组只提供「是否食物 / 何时喂」的视图。
 - **1.20.1 Forge**（mixin，仅当检测到 Mekanism 时应用）：
-  - 给餐壶挂一个合成食物视图（nutrition 20）→ 喂食升级的「是否食物」「何时喂」「过滤槽允许哪些物品」判断都通过；
+  - `Item` 上的 `isEdible()` / 无参 `getFoodProperties()` 让餐壶被识别为食物（供过滤槽等按物品判断的路径使用）；
+  - `IForgeItem#getFoodProperties(ItemStack, LivingEntity)` 注入动态视图（喂食升级实际走的是这个按栈的方法）；
   - 餐壶可饮用时把 `use()` 的返回值改成 `InteractionResult.CONSUME`；
-  - 实际喂食仍由 Mekanism 自己的 `finishUsingItem` 完成（按营养膏量扣流体、按玩家饥饿值喂食），营养膏没被真正消耗不掉。
-- **1.21.1 NeoForge**（不需要 mixin）：给 `mekanism:canteen` 加上默认的 `minecraft:food` 数据组件；1.21.1 的 Mekanism `use()` 本来就在可饮用时返回 `CONSUME`。
+  - 实际喂食仍由 Mekanism 自己的 `finishUsingItem` 完成。
+- **1.21.1 NeoForge**：给 `mekanism:canteen` 加上默认的 `minecraft:food` 数据组件（供直接读组件的模组），并通过 `IItemExtension#getFoodProperties(ItemStack, LivingEntity)` 的接口 mixin 返回动态视图；1.21.1 的 Mekanism `use()` 本来就在可饮用时返回 `CONSUME`。
 - 使用方式：把餐壶放进喂食升级的过滤槽（或按升级设置匹配），背包里放足营养膏的餐壶即可自动喂食。
-- 用合成的 nutrition 值只是给喂食升级判断时机：`HALF` 档按 `canteenFoodNutrition / 2` 的饥饿缺口开始喂（默认 20 → 缺口 ≥ 10 时喂），`ANY` 档随时喂；餐壶一次喝到饱的机制不变。
 
 ### 3. Mekanism 机器每 tick 输出物品（默认开启）
 
@@ -62,7 +65,7 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 |---|---|---|
 | `features.enableFluxDustCrafting` | `true` | 是否加载通量粉尘工作台配方（8 红石 → 8 通量粉，黑曜石不消耗；配方里的 `tech_helper:config_enabled` 条件读取它） |
 | `features.enableCanteenFeedingBridge` | `true` | 是否启用餐壶 → 喂食升级的食物视图桥接（关掉后餐壶恢复原样） |
-| `features.canteenFoodNutrition` | `20` | 餐壶合成食物视图的 nutrition（1–40）。喂食升级的 HALF 档按 `nutrition / 2` 的饥饿缺口开始喂 |
+| `features.canteenFoodNutrition` | `20` | 餐壶动态食物视图的 nutrition **上限**（1–40）；实际值 = `min(上限, 营养膏 mB / Mekanism 的 mbPerFood)` |
 | `features.enableFastMekanismItemOutput` | `true` | 所有 Mekanism 机器每 tick 尝试输出一次物品（每次输出量仍按 Mekanism 的 `outputItems()`） |
 | `features.mekanismItemOutputInterval` | `1` | 快速输出开启时两次输出尝试的间隔（1–10 tick）。1 = 每 tick，10 = Mekanism 原版节奏 |
 
@@ -75,7 +78,7 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 ### 已知限制
 
 - 餐壶桥接让 `mekanism:canteen` 在所有模组眼里都算「食物」（带合成 nutrition），其它按食物属性判断的模组（如 Diet 类）也会把它当食物看待；关掉 `features.enableCanteenFeedingBridge` 即可恢复原样。
-- 1.20.1 的餐壶开关与 nutrition 在运行时读取，改配置重载即可生效；**1.21.1 的 `minecraft:food` 组件是在注册阶段一次性加上的**，改 `enableCanteenFeedingBridge` 或 `canteenFoodNutrition` 后需要重启游戏才生效。
+- 餐壶开关与 `canteenFoodNutrition` 在运行时读取，改配置重载即对喂食升级生效；**1.21.1 的 `minecraft:food` 默认组件是在注册阶段一次性加上的**，直接读该组件的模组在重启前仍会看到启动时的值。
 - 1.21.1 的「每 tick 输出」只改 `tickServer()` 里的 `tickDelay`，不改每次输出量；如果目标容器每 tick 只接收一次，实际吞吐以容器为准。
 
 ## 可选依赖
@@ -95,8 +98,8 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.5.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.5.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.6.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.6.0.jar
 ```
 
 ## 验证 / Testing
@@ -107,7 +110,7 @@ cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.5.0.jar
 
 ```sh
 python3 tools/pull_release.py            # 拉取 latest release 到 dist/
-python3 tools/pull_release.py v1.5.0     # 拉取指定 tag
+python3 tools/pull_release.py v1.6.0     # 拉取指定 tag
 ```
 
 脚本用 GitHub Release API 下载两个 jar 并写 `dist/SHA256SUMS.txt`（凭据读 `../_private/tokens/githubtoken.txt` 或环境变量 `GITHUB_TOKEN`）。`dist/` 不入库。

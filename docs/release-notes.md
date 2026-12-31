@@ -1,3 +1,18 @@
+# Tech Helper 1.6.0
+
+## New
+
+- **Dynamic canteen food view**: the Mekanism Canteen's synthetic nutrition is now
+  `min(canteenFoodNutrition, paste mB / Mekanism's general.nutritionalPasteMBPerFood)` (50 mB per hunger
+  point by default, read reflectively from Mekanism's config with a 50 fallback), so the Sophisticated
+  Backpacks feeding upgrade's HALF setting adapts to how much the canteen can actually restore and an
+  empty canteen (nutrition 0) is no longer treated as food. Paste consumption still goes through
+  Mekanism's own `finishUsingItem`.
+  - 1.20.1: new interface mixin on `IForgeItem#getFoodProperties(ItemStack, LivingEntity)`.
+  - 1.21.1: new interface mixin on `IItemExtension#getFoodProperties(ItemStack, LivingEntity)`; the
+    default `minecraft:food` component stays for mods that read the component directly.
+- `canteenFoodNutrition` is now the **upper bound** of the dynamic value (still 1-40, default 20).
+
 # Tech Helper 1.5.0
 
 ## New

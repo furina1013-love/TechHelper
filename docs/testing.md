@@ -30,12 +30,13 @@ CI 只保证编译、jar 结构与 mixin refmap 正确；下面这些步骤用�
    - 餐壶仍在背包里，只是营养膏量减少（不会被吃掉一个）；
    - 餐壶空了以后不再触发喂食，也不会被删除。
 5. 创造模式 / 饱食度满时：不应触发喂食。
-6. 关掉配置 `features.enableCanteenFeedingBridge`（或卸载 Mekanism）：餐壶恢复原样，喂食升级的过滤槽不收餐壶，游戏不崩。
-7. 1.20.1 额外检查日志：若 Mekanism 未安装，不应出现 mixin 找不到目标的报错（mixin 由 `MekanismMixinPlugin` 跳过）。
+6. 动态 nutrition 检查：用指令/容器把餐壶里的营养膏调到很少（例如 100 mB = 2 点饥饿值，`/techhelper status` 之外可用 Mekanism 的储罐界面查看），把饱食度降到只缺 1–2 点（HALF 档）：喂食升级应在缺口 ≥ `nutrition / 2` 时就开始喂（100 mB → nutrition 2 → 缺 1 点即喂），而不是等到缺 10 点；营养膏不足 50 mB（nutrition 0）时不应再触发喂食。
+7. 关掉配置 `features.enableCanteenFeedingBridge`（或卸载 Mekanism）：餐壶恢复原样，喂食升级的过滤槽不收餐壶，游戏不崩。
+8. 1.20.1 额外检查日志：若 Mekanism 未安装，不应出现 mixin 找不到目标的报错（mixin 由 `MekanismMixinPlugin` 跳过）。
 
 ## 配置
 
 - 配置文件路径：`config/tech_helper-common.toml`（两版一致，Forge / NeoForge 通用命名）。
 - `enableFluxDustCrafting`：配方条件在数据包加载时求值，改完需要重载数据包（`/reload`）或重启。
 - `enableFastMekanismItemOutput` / `mekanismItemOutputInterval`：mixin 运行时读取配置，改完重载配置即生效。
-- 1.20.1 的 `enableCanteenFeedingBridge` / `canteenFoodNutrition` 运行时读取，重载配置即生效；**1.21.1 的 `minecraft:food` 组件在注册阶段一次性写入**，改这两项后必须重启游戏。
+- `enableCanteenFeedingBridge` / `canteenFoodNutrition` 在运行时读取，重载配置即对喂食升级生效；**1.21.1 的 `minecraft:food` 默认组件在注册阶段一次性写入**，直接读该组件的模组重启前仍看到启动值。

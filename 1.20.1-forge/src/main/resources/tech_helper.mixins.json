@@ -8,7 +8,8 @@
   "mixins": [
     "ItemMixin",
     "ItemCanteenMixin",
-    "EjectorMixin"
+    "EjectorMixin",
+    "IForgeItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1
