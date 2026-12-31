@@ -92,6 +92,15 @@ cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.3.0.jar
 
 进游戏的手动验证步骤见 [docs/testing.md](docs/testing.md)。
 
+## 拉取成品 / Pull built jars
+
+```sh
+python3 tools/pull_release.py            # 拉取 latest release 到 dist/
+python3 tools/pull_release.py v1.3.0     # 拉取指定 tag
+```
+
+脚本用 GitHub Release API 下载两个 jar 并写 `dist/SHA256SUMS.txt`（凭据读 `../_private/tokens/githubtoken.txt` 或环境变量 `GITHUB_TOKEN`）。`dist/` 不入库。
+
 ## 调研记录 / Research
 
 细节与来源见 [docs/research-notes.md](docs/research-notes.md)。
