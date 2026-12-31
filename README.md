@@ -66,6 +66,10 @@ cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.1.0.jar
 cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.1.0.jar
 ```
 
+## 验证 / Testing
+
+进游戏的手动验证步骤见 [docs/testing.md](docs/testing.md)。
+
 ## 调研记录 / Research
 
 细节与来源见 [docs/research-notes.md](docs/research-notes.md)。
