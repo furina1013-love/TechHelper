@@ -1,7 +1,8 @@
 {
   "conditions": [
     { "type": "forge:mod_loaded", "modid": "fluxnetworks" },
-    { "type": "forge:item_exists", "item": "fluxnetworks:flux_dust" }
+    { "type": "forge:item_exists", "item": "fluxnetworks:flux_dust" },
+    { "type": "tech_helper:config_enabled", "option": "flux_dust_crafting" }
   ],
   "type": "tech_helper:flux_dust_crafting",
   "pattern": [

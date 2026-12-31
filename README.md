@@ -20,11 +20,7 @@ Sophisticated Backpacks feeding upgrade can actually use.
 - 走自定义配方类型 `tech_helper:flux_dust_crafting`（其余字段与原版有序配方相同），JEI / REI / EMI 可直接看到。
 - 对应 Flux Networks 需要「基岩 + 黑曜石 + 丢红石」的露天配方（[issue #586](https://github.com/SonarSonic/Flux-Networks/issues/586) 请求更简单的获取方式，[WIKI](https://github.com/SonarSonic/Flux-Networks/wiki/Getting-Started)）。
 
-### 2. 通量粉尘：熔炉配方（Flux Networks 可选）
-
-- `minecraft:redstone` 烧成 `fluxnetworks:flux_dust`（200 tick，0.1 经验），对应 #586 里提到的旧版烧炼配方。
-
-### 3. Mekanism 餐壶 × 精妙背包喂食升级（两者都可选）
+### 2. Mekanism 餐壶 × 精妙背包喂食升级（两者都可选）
 
 精妙背包的喂食升级只认「有食物属性且 `use()` 返回 `CONSUME`」的物品（源码：Sophisticated Core `FeedingUpgradeWrapper`）；
 Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 里 `use()` 返回 `success`，所以升级既不会把它放进过滤槽，也不会拿它喂食
@@ -38,12 +34,24 @@ Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 �
 - 使用方式：把餐壶放进喂食升级的过滤槽（或按升级设置匹配），背包里放足营养膏的餐壶即可自动喂食。
 - 用合成的 nutrition 值只是给喂食升级判断时机：`HALF` 档在饥饿缺口 ≥ 10（即鸡腿 ≤ 10）时开始喂，`ANY` 档随时喂；餐壶一次喝到饱的机制不变。
 
+### 3. 配置开关（`config/tech_helper-common.toml`）
+
+只改本模组自己的行为，不动 Flux Networks / Mekanism / 精妙核心的配置文件；也仍然可以用数据包 / KubeJS 覆盖或删除配方（配方 ID `tech_helper:flux_dust_crafting`）。
+
+| 配置项 | 默认 | 作用 |
+|---|---|---|
+| `features.enableFluxDustCrafting` | `true` | 是否加载通量粉尘工作台配方（配方里的 `tech_helper:config_enabled` 条件读取它） |
+| `features.enableCanteenFeedingBridge` | `true` | 是否启用餐壶 → 喂食升级的食物视图桥接（关掉后餐壶恢复原样） |
+
+配置未加载时开关按 `true` 处理，未知选项也按 `true`，不会让配方包加载报错。
+
 ### 可选依赖
 
 Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 
 - 配方 JSON 都带 `forge:mod_loaded` + `forge:item_exists`（1.20.1）/ `neoforge:mod_loaded` + `neoforge:item_exists`（1.21.1）条件，没有对应模组时直接跳过，不报错、不影响配方包加载；
 - 餐壶桥接在 1.20.1 用 mixin 插件检查类资源、在 1.21.1 用 `ModList.isLoaded("mekanism")` + 注册表查找，没装 Mekanism 就不启用；
+- 先前版本附带过「红石粉熔炼成通量粉尘」配方，因可能与其他熔炉配方冲突已在 1.1.0 移除；
 - `mods.toml` / `neoforge.mods.toml` 中这些模组只声明为 optional，不要求版本，也不会强行安排加载顺序。
 
 ## 构建 / Build
@@ -54,8 +62,8 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.0.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.0.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.1.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.1.0.jar
 ```
 
 ## 调研记录 / Research

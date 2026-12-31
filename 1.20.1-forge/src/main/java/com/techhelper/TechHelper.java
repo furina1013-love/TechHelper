@@ -1,8 +1,12 @@
 package com.techhelper;
 
 import com.mojang.logging.LogUtils;
+import com.techhelper.recipe.ConfigCondition;
 import com.techhelper.recipe.ModRecipes;
+import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -13,8 +17,9 @@ import org.slf4j.Logger;
  * <p>A small quality-of-life companion for tech mods. Every integration is optional:
  * <ul>
  *   <li>Flux Networks: crafting-table recipe for Flux Dust (8 redstone around obsidian, the obsidian is
- *       returned) plus a furnace recipe (redstone dust to Flux Dust); both are data-driven and only
- *       load when {@code fluxnetworks:flux_dust} exists.</li>
+ *       returned); it is data-driven, only loads when {@code fluxnetworks:flux_dust} exists and can be
+ *       toggled from the mod's common config or overridden by any datapack (id
+ *       {@code tech_helper:flux_dust_crafting}).</li>
  *   <li>Mekanism + Sophisticated Backpacks/Core: makes the Mekanism Canteen visible to the feeding
  *       upgrade (see {@code com.techhelper.mixin}); the mixin only applies when Mekanism is installed.</li>
  * </ul>
@@ -27,6 +32,8 @@ public class TechHelper {
     public TechHelper() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModRecipes.SERIALIZERS.register(modEventBus);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TechHelperConfig.SPEC);
+        CraftingHelper.register(new ConfigCondition.Serializer());
         LOGGER.info("{} loaded", MODID);
     }
 }

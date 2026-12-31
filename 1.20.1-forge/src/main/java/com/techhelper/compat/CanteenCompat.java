@@ -1,5 +1,6 @@
 package com.techhelper.compat;
 
+import com.techhelper.TechHelperConfig;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -33,7 +34,7 @@ public final class CanteenCompat {
     }
 
     public static boolean isCanteen(Item item) {
-        return CANTEEN_ID.equals(BuiltInRegistries.ITEM.getKey(item));
+        return TechHelperConfig.canteenBridgeEnabled() && CANTEEN_ID.equals(BuiltInRegistries.ITEM.getKey(item));
     }
 
     public static boolean isCanteen(ItemStack stack) {
