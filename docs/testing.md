@@ -2,11 +2,19 @@
 
 CI 只保证编译、jar 结构与 mixin refmap 正确；下面这些步骤用于进游戏确认行为。
 
+## 一、先看诊断命令
+
+进入世界（有 OP 与否均可）输入 `/techhelper status`，应输出：
+
+- `fluxnetworks loaded` 与 `flux dust registered` 和你的安装情况一致；
+- `recipe flux_dust_crafting enabled`、`feeding bridge enabled`、`fast item output enabled` 与配置一致；
+- `sophisticatedcore loaded` 反映是否装了精妙核心。
+
 ## 通量粉尘工作台配方
 
 1. 安装 Flux Networks（1.20.1 为 7.x，1.21.1 为 8.x），启动游戏进入世界。
 2. 打开工作台，按 3×3 摆法：中间放黑曜石，周围 8 格放红石粉。
-3. 预期：合成槽出现 1 个通量粉尘；取走后**黑曜石还在合成格里**，8 个红石粉各消耗 1 个（堆叠时只少 1 个）。
+3. 预期：合成槽出现 8 个通量粉尘；取走后**黑曜石还在合成格里**，8 个红石粉各消耗 1 个（堆叠时只少 1 个）。
 4. JEI / REI / EMI 里应能搜到该配方，分类为工作台。
 5. 反向检查：去掉 Flux Networks（或把配置 `features.enableFluxDustCrafting` 设为 `false`）后启动，日志里不应出现配方解析错误，配方书里没有该配方。
 6. 用数据包覆盖：新建数据包，在 `data/tech_helper/recipe/flux_dust_crafting.json`（1.20.1 是 `recipes`）放入自己的 JSON，应能替换本模组的配方。

@@ -1,6 +1,7 @@
 package com.techhelper;
 
 import com.mojang.logging.LogUtils;
+import com.techhelper.command.TechHelperCommand;
 import com.techhelper.compat.CanteenCompat;
 import com.techhelper.recipe.ModRecipes;
 import net.minecraft.core.component.DataComponents;
@@ -12,6 +13,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import org.slf4j.Logger;
 
@@ -41,6 +43,7 @@ public class TechHelper {
         ModRecipes.CONDITION_SERIALIZERS.register(modEventBus);
         modContainer.registerConfig(ModConfig.Type.COMMON, TechHelperConfig.SPEC);
         modEventBus.addListener(TechHelper::onModifyDefaultComponents);
+        NeoForge.EVENT_BUS.addListener(TechHelperCommand::onRegisterCommands);
         LOGGER.info("{} loaded", MODID);
     }
 

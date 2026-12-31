@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.0] - 2026-12-31
+
+- Added read-only `/techhelper status` diagnostics command (both loaders).
+- Flux Dust crafting recipe now yields 8 flux dust per 8 redstone (obsidian catalyst still not consumed).
+
 ## [1.2.0] - 2026-12-31
 
 - New config option `features.canteenFoodNutrition` to tune when the feeding upgrade starts using the canteen.

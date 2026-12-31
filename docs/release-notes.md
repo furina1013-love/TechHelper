@@ -1,3 +1,11 @@
+# Tech Helper 1.3.0
+
+## New
+
+- Read-only diagnostics command `/techhelper status`: reports which optional mods (Flux Networks, Mekanism,
+  Sophisticated Core) are loaded, whether `fluxnetworks:flux_dust` / `mekanism:canteen` are registered, and the
+  current state of every feature toggle.
+
 # Tech Helper 1.2.0
 
 ## New
@@ -26,7 +34,7 @@
 
 ## Features
 
-- **Flux Dust crafting recipe** (Flux Networks optional): 8 redstone dust around 1 obsidian crafts 1
+- **Flux Dust crafting recipe** (Flux Networks optional): 8 redstone dust around 1 obsidian crafts **8**
   `fluxnetworks:flux_dust`; the obsidian catalyst is **not consumed** and stays in the grid.
 - **Mekanism Canteen x Sophisticated Backpacks feeding upgrade** (Mekanism / Sophisticated Core optional):
   the canteen gets a synthetic food view so the filter slot accepts it and the upgrade can feed from it.

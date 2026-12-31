@@ -1,8 +1,10 @@
 package com.techhelper;
 
 import com.mojang.logging.LogUtils;
+import com.techhelper.command.TechHelperCommand;
 import com.techhelper.recipe.ConfigCondition;
 import com.techhelper.recipe.ModRecipes;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -34,6 +36,7 @@ public class TechHelper {
         ModRecipes.SERIALIZERS.register(modEventBus);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TechHelperConfig.SPEC);
         CraftingHelper.register(new ConfigCondition.Serializer());
+        MinecraftForge.EVENT_BUS.addListener(TechHelperCommand::onRegisterCommands);
         LOGGER.info("{} loaded", MODID);
     }
 }

@@ -14,5 +14,5 @@
     "R": { "item": "minecraft:redstone" },
     "O": { "item": "minecraft:obsidian" }
   },
-  "result": { "id": "fluxnetworks:flux_dust" }
+  "result": { "id": "fluxnetworks:flux_dust", "count": 8 }
 }

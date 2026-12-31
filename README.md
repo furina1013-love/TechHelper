@@ -16,7 +16,7 @@ Sophisticated Backpacks feeding upgrade can actually use.
 
 ### 1. 通量粉尘：工作台配方（Flux Networks 可选）
 
-- 8 个红石粉围住 1 个黑曜石 → 1 个 `fluxnetworks:flux_dust`；**黑曜石不消耗**，合成后留在格子里。
+- 8 个红石粉围住 1 个黑曜石 → 8 个 `fluxnetworks:flux_dust`；**黑曜石不消耗**，合成后留在格子里。
 - 走自定义配方类型 `tech_helper:flux_dust_crafting`（其余字段与原版有序配方相同），JEI / REI / EMI 可直接看到。
 - 对应 Flux Networks 需要「基岩 + 黑曜石 + 丢红石」的露天配方（[issue #586](https://github.com/SonarSonic/Flux-Networks/issues/586) 请求更简单的获取方式，[WIKI](https://github.com/SonarSonic/Flux-Networks/wiki/Getting-Started)）。
 
@@ -43,13 +43,22 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 - 用配置 `features.enableFastMekanismItemOutput`（默认 `true`）关闭后恢复原版节奏。
 - 1.20.1 与 1.21.1 各有一个 `EjectorMixin`，由 mixin 插件在检测到 Mekanism 时才应用。
 
-### 4. 配置开关（`config/tech_helper-common.toml`）
+### 4. 诊断命令 `/techhelper status`
+
+只读命令，输出当前检测到的集成与配置状态，便于排障（无需 OP，命令等级 0）：
+
+- Flux Networks 是否加载、`fluxnetworks:flux_dust` 是否注册、通量粉尘配方是否启用；
+- Mekanism 是否加载、`mekanism:canteen` 是否注册、餐壶喂食桥接是否启用、`canteenFoodNutrition` 当前值；
+- Mekanism 机器每 tick 输出是否启用；
+- Sophisticated Core 是否加载。
+
+### 5. 配置开关（`config/tech_helper-common.toml`）
 
 只改本模组自己的行为，不动 Flux Networks / Mekanism / 精妙核心的配置文件；也仍然可以用数据包 / KubeJS 覆盖或删除配方（配方 ID `tech_helper:flux_dust_crafting`）。
 
 | 配置项 | 默认 | 作用 |
 |---|---|---|
-| `features.enableFluxDustCrafting` | `true` | 是否加载通量粉尘工作台配方（配方里的 `tech_helper:config_enabled` 条件读取它） |
+| `features.enableFluxDustCrafting` | `true` | 是否加载通量粉尘工作台配方（8 红石 → 8 通量粉，黑曜石不消耗；配方里的 `tech_helper:config_enabled` 条件读取它） |
 | `features.enableCanteenFeedingBridge` | `true` | 是否启用餐壶 → 喂食升级的食物视图桥接（关掉后餐壶恢复原样） |
 | `features.canteenFoodNutrition` | `20` | 餐壶合成食物视图的 nutrition（1–40）。喂食升级的 HALF 档按 `nutrition / 2` 的饥饿缺口开始喂 |
 | `features.enableFastMekanismItemOutput` | `true` | 所有 Mekanism 机器每 tick 尝试输出一次物品（每次输出量仍按 Mekanism 的 `outputItems()`） |
@@ -73,11 +82,13 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.2.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.2.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.3.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.3.0.jar
 ```
 
 ## 验证 / Testing
+
+进游戏后可先用 `/techhelper status` 确认依赖检测与开关状态，再按 [docs/testing.md](docs/testing.md) 逐项验证。
 
 进游戏的手动验证步骤见 [docs/testing.md](docs/testing.md)。
 
