@@ -1,3 +1,15 @@
+# Tech Helper 1.5.0
+
+## New
+
+- Mod logo (`icon.png`, 128x128) shipped in both jars and declared via `logoFile` in the mod metadata.
+- Config option `features.mekanismItemOutputInterval` (1-10 ticks, default 1): spacing between item eject
+  attempts while `enableFastMekanismItemOutput` is on. 1 = every tick, 10 = Mekanism's own cadence.
+- `/techhelper status` now also reports whether `tech_helper:flux_dust_crafting` is actually loaded
+  (`recipe loaded: true/false`, respecting the config switch and Flux Networks presence) and the output interval.
+- Flux Dust recipe catalyst uses the obsidian item tag (`forge:obsidian` on 1.20.1, `c:obsidians/normal` on
+  1.21.1) instead of the hardcoded `minecraft:obsidian`, so modded obsidian that joins those tags also works.
+
 # Tech Helper 1.4.0
 
 ## Improvements

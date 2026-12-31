@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0] - 2026-12-31
+
+- Added mod logo (`icon.png` + `logoFile`).
+- Added `features.mekanismItemOutputInterval` (1-10 ticks, default 1).
+- `/techhelper status` reports recipe load state and output interval.
+- Flux Dust catalyst uses obsidian tags (`forge:obsidian` / `c:obsidians/normal`).
+
 ## [1.4.0] - 2026-12-31
 
 - Flux Dust recipe extends `ShapedRecipe` (recipe book places it as 3x3, JEI shows it as shaped).

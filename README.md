@@ -1,5 +1,7 @@
 # Tech Helper · 科技辅助
 
+<img src="art/icon.png" width="96" alt="Tech Helper logo">
+
 [![build](https://github.com/furina1013-love/TechHelper/actions/workflows/build.yml/badge.svg)](https://github.com/furina1013-love/TechHelper/actions/workflows/build.yml)
 
 给科技模组体验打点小补丁的轻量辅助模组：随手能做的通量粉尘，以及让精妙背包的喂食升级真正认得 Mekanism 的餐壶。
@@ -16,7 +18,7 @@ Sophisticated Backpacks feeding upgrade can actually use.
 
 ### 1. 通量粉尘：工作台配方（Flux Networks 可选）
 
-- 8 个红石粉围住 1 个黑曜石 → 8 个 `fluxnetworks:flux_dust`；**黑曜石不消耗**，合成后留在格子里。
+- 8 个红石粉围住 1 个黑曜石（标签 `forge:obsidian` / `c:obsidians/normal`，兼容其它模组加入标签的黑曜石）→ 8 个 `fluxnetworks:flux_dust`；**黑曜石不消耗**，合成后留在格子里。
 - 走自定义配方类型 `tech_helper:flux_dust_crafting`，但配方类直接继承原版 `ShapedRecipe`：配方书（点击自动摆料）按 3×3 形状摆放，JEI / REI / EMI 按有序配方显示。
 - 对应 Flux Networks 需要「基岩 + 黑曜石 + 丢红石」的露天配方（[issue #586](https://github.com/SonarSonic/Flux-Networks/issues/586) 请求更简单的获取方式，[WIKI](https://github.com/SonarSonic/Flux-Networks/wiki/Getting-Started)）。
 
@@ -40,16 +42,16 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 
 - 每次输出量不变：仍由 Mekanism 自己的 `outputItems()` 按输出槽、目标容器容量和传输请求决定（和原版一次弹出的量完全一样），只是频率从约 10 tick 一次变成每 tick 一次。
 - 只影响物品（ITEM）输出；化学/流体/能量输出本来就用各自的速率配置，不受影响。
-- 用配置 `features.enableFastMekanismItemOutput`（默认 `true`）关闭后恢复原版节奏。
+- 用配置 `features.enableFastMekanismItemOutput`（默认 `true`）关闭后恢复原版节奏；开启时可用 `features.mekanismItemOutputInterval`（1–10，默认 1）在每 tick 与原版 10 tick 之间取中间值。
 - 1.20.1 与 1.21.1 各有一个 `EjectorMixin`，由 mixin 插件在检测到 Mekanism 时才应用。
 
 ### 4. 诊断命令 `/techhelper status`
 
 只读命令，输出当前检测到的集成与配置状态，便于排障（无需 OP，命令等级 0）：
 
-- Flux Networks 是否加载、`fluxnetworks:flux_dust` 是否注册、通量粉尘配方是否启用；
+- Flux Networks 是否加载、`fluxnetworks:flux_dust` 是否注册、通量粉尘配方开关是否启用，以及该配方是否真的被加载（`recipe loaded`）；
 - Mekanism 是否加载、`mekanism:canteen` 是否注册、餐壶喂食桥接是否启用、`canteenFoodNutrition` 当前值；
-- Mekanism 机器每 tick 输出是否启用；
+- Mekanism 机器每 tick 输出是否启用及其间隔；
 - Sophisticated Core 是否加载。
 
 ### 5. 配置开关（`config/tech_helper-common.toml`）
@@ -62,10 +64,15 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 | `features.enableCanteenFeedingBridge` | `true` | 是否启用餐壶 → 喂食升级的食物视图桥接（关掉后餐壶恢复原样） |
 | `features.canteenFoodNutrition` | `20` | 餐壶合成食物视图的 nutrition（1–40）。喂食升级的 HALF 档按 `nutrition / 2` 的饥饿缺口开始喂 |
 | `features.enableFastMekanismItemOutput` | `true` | 所有 Mekanism 机器每 tick 尝试输出一次物品（每次输出量仍按 Mekanism 的 `outputItems()`） |
+| `features.mekanismItemOutputInterval` | `1` | 快速输出开启时两次输出尝试的间隔（1–10 tick）。1 = 每 tick，10 = Mekanism 原版节奏 |
 
 配置未加载时开关按 `true` 处理，未知选项也按 `true`，不会让配方包加载报错。
 
-#### 已知限制
+#### 模组图标
+
+`art/icon.png`（128×128，8 红石环绕黑曜石 + 通量火花）随两个 jar 打包，`mods.toml` / `neoforge.mods.toml` 里以 `logoFile="icon.png"` 引用，显示在模组列表里。
+
+### 已知限制
 
 - 餐壶桥接让 `mekanism:canteen` 在所有模组眼里都算「食物」（带合成 nutrition），其它按食物属性判断的模组（如 Diet 类）也会把它当食物看待；关掉 `features.enableCanteenFeedingBridge` 即可恢复原样。
 - 1.20.1 的餐壶开关与 nutrition 在运行时读取，改配置重载即可生效；**1.21.1 的 `minecraft:food` 组件是在注册阶段一次性加上的**，改 `enableCanteenFeedingBridge` 或 `canteenFoodNutrition` 后需要重启游戏才生效。
@@ -88,8 +95,8 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.4.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.4.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.5.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.5.0.jar
 ```
 
 ## 验证 / Testing
@@ -100,7 +107,7 @@ cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.4.0.jar
 
 ```sh
 python3 tools/pull_release.py            # 拉取 latest release 到 dist/
-python3 tools/pull_release.py v1.4.0     # 拉取指定 tag
+python3 tools/pull_release.py v1.5.0     # 拉取指定 tag
 ```
 
 脚本用 GitHub Release API 下载两个 jar 并写 `dist/SHA256SUMS.txt`（凭据读 `../_private/tokens/githubtoken.txt` 或环境变量 `GITHUB_TOKEN`）。`dist/` 不入库。

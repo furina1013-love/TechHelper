@@ -20,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * would push in one go (the full output map that fits into the target inventory). Chemical, fluid
  * and energy ejection already use their own rate suppliers and are not affected by this counter.
  *
- * <p>Controlled by {@code features.enableFastMekanismItemOutput} (default true). Only applied when
+ * <p>Controlled by {@code features.enableFastMekanismItemOutput} (default true) and
+ * {@code features.mekanismItemOutputInterval} (1-10, default 1 = every tick). Only applied when
  * Mekanism is installed, see {@link MekanismMixinPlugin}.
  */
 @Mixin(TileComponentEjector.class)
@@ -32,8 +33,16 @@ public abstract class EjectorMixin {
     // tickServer is a Mekanism method, not an override of a vanilla one: never remap it.
     @Inject(method = "tickServer", at = @At("HEAD"), remap = false)
     private void techhelper$fastItemOutput(CallbackInfo ci) {
-        if (TechHelperConfig.fastMekanismItemOutput()) {
+        if (!TechHelperConfig.fastMekanismItemOutput()) {
+            return;
+        }
+        int interval = TechHelperConfig.mekanismItemOutputInterval();
+        if (interval <= 1) {
+            // Every tick: zero the counter so tickServer() runs outputItems() right away.
             this.tickDelay = 0;
+        } else if (this.tickDelay > interval - 1) {
+            // Shorten Mekanism's own 10-tick countdown to the configured interval.
+            this.tickDelay = interval - 1;
         }
     }
 }

@@ -12,6 +12,7 @@ public final class TechHelperConfig {
     private static final ForgeConfigSpec.BooleanValue ENABLE_CANTEEN_BRIDGE;
     private static final ForgeConfigSpec.IntValue CANTEEN_FOOD_NUTRITION;
     private static final ForgeConfigSpec.BooleanValue ENABLE_FAST_MEKANISM_ITEM_OUTPUT;
+    private static final ForgeConfigSpec.IntValue MEKANISM_ITEM_OUTPUT_INTERVAL;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -28,6 +29,9 @@ public final class TechHelperConfig {
         ENABLE_FAST_MEKANISM_ITEM_OUTPUT = builder
                 .comment("Make every Mekanism machine try to eject its items once per tick instead of once every 10 ticks. The amount per ejection stays exactly what Mekanism itself would push.")
                 .define("enableFastMekanismItemOutput", true);
+        MEKANISM_ITEM_OUTPUT_INTERVAL = builder
+                .comment("Ticks between item eject attempts (1-10) while enableFastMekanismItemOutput is on. 1 = every tick, 10 = Mekanism's own cadence.")
+                .defineInRange("mekanismItemOutputInterval", 1, 1, 10);
         builder.pop();
         SPEC = builder.build();
     }
@@ -61,6 +65,14 @@ public final class TechHelperConfig {
             return ENABLE_FAST_MEKANISM_ITEM_OUTPUT.get();
         } catch (RuntimeException ex) {
             return true;
+        }
+    }
+
+    public static int mekanismItemOutputInterval() {
+        try {
+            return MEKANISM_ITEM_OUTPUT_INTERVAL.get();
+        } catch (RuntimeException ex) {
+            return 1;
         }
     }
 

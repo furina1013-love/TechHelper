@@ -12,7 +12,7 @@
   ],
   "key": {
     "R": { "item": "minecraft:redstone" },
-    "O": { "item": "minecraft:obsidian" }
+    "O": { "tag": "c:obsidians/normal" }
   },
   "result": { "id": "fluxnetworks:flux_dust", "count": 8 }
 }

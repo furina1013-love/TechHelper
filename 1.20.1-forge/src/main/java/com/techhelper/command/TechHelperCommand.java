@@ -17,6 +17,7 @@ import net.minecraftforge.fml.ModList;
 public final class TechHelperCommand {
     private static final ResourceLocation FLUX_DUST = new ResourceLocation("fluxnetworks", "flux_dust");
     private static final ResourceLocation CANTEEN = new ResourceLocation("mekanism", "canteen");
+    private static final ResourceLocation FLUX_DUST_RECIPE = new ResourceLocation("tech_helper", "flux_dust_crafting");
 
     private TechHelperCommand() {
     }
@@ -32,14 +33,17 @@ public final class TechHelperCommand {
         boolean mekanism = ModList.get().isLoaded("mekanism");
         boolean sophisticatedCore = ModList.get().isLoaded("sophisticatedcore");
         source.sendSuccess(() -> Component.literal("Tech Helper status (Forge 1.20.1)"), false);
+        boolean recipeLoaded = source.getServer().getRecipeManager().byKey(FLUX_DUST_RECIPE).isPresent();
         source.sendSuccess(() -> Component.literal("  fluxnetworks loaded: " + fluxNetworks
                 + ", flux dust registered: " + BuiltInRegistries.ITEM.containsKey(FLUX_DUST)
-                + ", recipe flux_dust_crafting enabled: " + TechHelperConfig.isFeatureEnabled("flux_dust_crafting")), false);
+                + ", recipe flux_dust_crafting enabled: " + TechHelperConfig.isFeatureEnabled("flux_dust_crafting")
+                + ", recipe loaded: " + recipeLoaded), false);
         source.sendSuccess(() -> Component.literal("  mekanism loaded: " + mekanism
                 + ", canteen registered: " + BuiltInRegistries.ITEM.containsKey(CANTEEN)
                 + ", feeding bridge enabled: " + TechHelperConfig.canteenBridgeEnabled()
                 + " (canteenFoodNutrition=" + TechHelperConfig.canteenFoodNutrition() + ")"), false);
-        source.sendSuccess(() -> Component.literal("  mekanism fast item output enabled: " + TechHelperConfig.fastMekanismItemOutput()), false);
+        source.sendSuccess(() -> Component.literal("  mekanism fast item output enabled: " + TechHelperConfig.fastMekanismItemOutput()
+                + " (interval=" + TechHelperConfig.mekanismItemOutputInterval() + " ticks)"), false);
         source.sendSuccess(() -> Component.literal("  sophisticatedcore loaded: " + sophisticatedCore), false);
         return 1;
     }

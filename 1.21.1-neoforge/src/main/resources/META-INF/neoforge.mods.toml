@@ -8,6 +8,7 @@ issueTrackerURL="https://github.com/furina1013-love/TechHelper/issues"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+logoFile="icon.png"
 authors="${mod_authors}"
 description="${mod_description}"
 
