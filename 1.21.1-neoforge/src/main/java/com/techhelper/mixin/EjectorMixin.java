@@ -25,10 +25,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(TileComponentEjector.class)
 public abstract class EjectorMixin {
-    @Shadow
+    // Mekanism fields are not in the Minecraft mappings: no refmap entry exists for them.
+    @Shadow(remap = false)
     private int tickDelay;
 
-    @Inject(method = "tickServer", at = @At("HEAD"))
+    // tickServer is a Mekanism method, not an override of a vanilla one: never remap it.
+    @Inject(method = "tickServer", at = @At("HEAD"), remap = false)
     private void techhelper$fastItemOutput(CallbackInfo ci) {
         if (TechHelperConfig.fastMekanismItemOutput()) {
             this.tickDelay = 0;
