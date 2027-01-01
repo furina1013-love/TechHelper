@@ -24,7 +24,7 @@ public final class TechHelperConfig {
                 .comment("Expose the Mekanism Canteen to food-aware upgrades (Sophisticated Backpacks feeding upgrade).")
                 .define("enableCanteenFeedingBridge", true);
         CANTEEN_FOOD_NUTRITION = builder
-                .comment("Synthetic nutrition (1-40, default 20) of the canteen's food view. The feeding upgrade uses it to decide when to feed: HALF feeds once missing hunger reaches nutrition / 2."), so the feeding upgrade's HALF setting feeds earlier when the canteen is nearly empty and treats an empty canteen as not food.")
+                .comment("Synthetic nutrition (1-40, default 20) of the canteen's food view. The feeding upgrade uses it to decide when to feed: HALF feeds once missing hunger reaches nutrition / 2.")
                 .defineInRange("canteenFoodNutrition", 20, 1, 40);
         ENABLE_FAST_MEKANISM_ITEM_OUTPUT = builder
                 .comment("Make every Mekanism machine try to eject its items once per tick instead of once every 10 ticks. The amount per ejection stays exactly what Mekanism itself would push.")
