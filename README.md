@@ -28,15 +28,13 @@ Sophisticated Backpacks feeding upgrade can actually use.
 Mekanism 的 `mekanism:canteen` 是一个装营养膏流体的容器，1.20.1 里 `use()` 返回 `success`，所以升级既不会把它放进过滤槽，也不会拿它喂食
 （[Sophisticated Backpacks #630](https://github.com/P3pp3rF1y/SophisticatedBackpacks/issues/630) 的作者明确表示不会为此做专门适配）。本模组补上这层桥接：
 
-- **动态食物视图**（两版一致）：nutrition = `min(canteenFoodNutrition, 营养膏 mB / Mekanism 的 mbPerFood)`，也就是「这壶现在还能补多少点饥饿值」——Mekanism 默认 50 mB 一点饥饿值（换算值反射读取 Mekanism 的 `general.nutritionalPasteMBPerFood`，读不到时按 50 算），上限由配置封顶（默认 20）。营养膏越少 nutrition 越小，空壶 nutrition 为 0，喂食升级会直接把它当成「不是食物」。
-  - 喂食升级 `HALF` 档按 `nutrition / 2` 的饥饿缺口开始喂：满壶（封顶 20）→ 缺口 ≥ 10 才喂；只剩 500 mB（10 点）→ 缺口 ≥ 5 就喂；`ANY` 档随时喂。
-  - 实际吃多少仍由 Mekanism 自己的 `finishUsingItem` 按余量和饥饿值计算，本模组只提供「是否食物 / 何时喂」的视图。
 - **1.20.1 Forge**（mixin，仅当检测到 Mekanism 时应用）：
   - `Item` 上的 `isEdible()` / 无参 `getFoodProperties()` 让餐壶被识别为食物（供过滤槽等按物品判断的路径使用）；
-  - `IForgeItem#getFoodProperties(ItemStack, LivingEntity)` 注入动态视图（喂食升级实际走的是这个按栈的方法）；
   - 餐壶可饮用时把 `use()` 的返回值改成 `InteractionResult.CONSUME`；
-  - 实际喂食仍由 Mekanism 自己的 `finishUsingItem` 完成。
-- **1.21.1 NeoForge**：给 `mekanism:canteen` 加上默认的 `minecraft:food` 数据组件（供直接读组件的模组），并通过 `IItemExtension#getFoodProperties(ItemStack, LivingEntity)` 的接口 mixin 返回动态视图；1.21.1 的 Mekanism `use()` 本来就在可饮用时返回 `CONSUME`。
+  - 实际喂食仍由 Mekanism 自己的 `finishUsingItem` 完成（按营养膏量扣流体、按玩家饥饿值喂食）。
+- **1.21.1 NeoForge**：给 `mekanism:canteen` 加上默认的 `minecraft:food` 数据组件；1.21.1 的 Mekanism `use()` 本来就在可饮用时返回 `CONSUME`。
+- 用合成的 nutrition 值只是给喂食升级判断时机：`HALF` 档按 `canteenFoodNutrition / 2` 的饥饿缺口开始喂（默认 20 → 缺口 ≥ 10 时喂），`ANY` 档随时喂；**实际回复多少、扣多少营养膏始终由 Mekanism 的 `finishUsingItem` 决定**（`min(20 − 饥饿值, 营养膏 / mbPerFood)`，越饿一次回得越多）。
+- 不做“按营养膏余量动态计算 nutrition”：Mekanism 的算法本身就是越饿回得越多，nutrition 只影响喂食升级「何时开始喂」，固定值 + 可配置更可控；空壶（< 50 mB）不会被 Mekanism 的 `use()` 接受，喂食升级也就不会触发。
 - 使用方式：把餐壶放进喂食升级的过滤槽（或按升级设置匹配），背包里放足营养膏的餐壶即可自动喂食。
 
 ### 3. Mekanism 机器每 tick 输出物品（默认开启）
@@ -65,13 +63,22 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 |---|---|---|
 | `features.enableFluxDustCrafting` | `true` | 是否加载通量粉尘工作台配方（8 红石 → 8 通量粉，黑曜石不消耗；配方里的 `tech_helper:config_enabled` 条件读取它） |
 | `features.enableCanteenFeedingBridge` | `true` | 是否启用餐壶 → 喂食升级的食物视图桥接（关掉后餐壶恢复原样） |
-| `features.canteenFoodNutrition` | `20` | 餐壶动态食物视图的 nutrition **上限**（1–40）；实际值 = `min(上限, 营养膏 mB / Mekanism 的 mbPerFood)` |
+| `features.canteenFoodNutrition` | `20` | 餐壶合成食物视图的 nutrition（1–40）。喂食升级的 HALF 档按 `nutrition / 2` 的饥饿缺口开始喂 |
 | `features.enableFastMekanismItemOutput` | `true` | 所有 Mekanism 机器每 tick 尝试输出一次物品（每次输出量仍按 Mekanism 的 `outputItems()`） |
 | `features.mekanismItemOutputInterval` | `1` | 快速输出开启时两次输出尝试的间隔（1–10 tick）。1 = 每 tick，10 = Mekanism 原版节奏 |
 
 配置未加载时开关按 `true` 处理，未知选项也按 `true`，不会让配方包加载报错。
 
-#### 模组图标
+#### 5. Curios 饰品栏支持 Mekanism 喷气背包（Curios 可选）
+
+Mekanism 自己的喷气背包（`mekanism:jetpack`、`mekanism:jetpack_armored`）已经实现了 Curios 集成：飞行逻辑 `IJetpackItem#getJetpack` 会在胸甲槽之后查找 Curios 槽位，客户端也注册了 Curios 渲染器；缺的只是“哪些物品能放进哪个 Curios 槽位”的物品标签。本模组补上：
+
+- 1.20.1：`data/curios/tags/items/back.json`；1.21.1：`data/curios/tags/item/back.json`，把两个喷气背包加入 `curios:back`（背部）物品标签；
+- 标签条目写成 `{ "id": "...", "required": false }`，没装 Mekanism 或 Curios 时不报错、无副作用；不影响原版胸甲槽位佩戴；
+- Curios 是从物品标签读取槽位归属的（`curios:<槽位>`），所以放进背部饰品栏后，飞行/悬停、HUD、渲染都直接走 Mekanism 原有逻辑，本模组不需要额外 mixin；
+- 想放到其它槽位（如 `body`）可用数据包在 `data/curios/tags/.../body.json` 里追加同样的条目。
+
+### 模组图标
 
 `art/icon.png`（128×128，8 红石环绕黑曜石 + 通量火花）随两个 jar 打包，`mods.toml` / `neoforge.mods.toml` 里以 `logoFile="icon.png"` 引用，显示在模组列表里。
 
@@ -98,8 +105,8 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.6.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.6.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.7.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.7.0.jar
 ```
 
 ## 验证 / Testing
@@ -110,7 +117,7 @@ cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.6.0.jar
 
 ```sh
 python3 tools/pull_release.py            # 拉取 latest release 到 dist/
-python3 tools/pull_release.py v1.6.0     # 拉取指定 tag
+python3 tools/pull_release.py v1.7.0     # 拉取指定 tag
 ```
 
 脚本用 GitHub Release API 下载两个 jar 并写 `dist/SHA256SUMS.txt`（凭据读 `../_private/tokens/githubtoken.txt` 或环境变量 `GITHUB_TOKEN`）。`dist/` 不入库。

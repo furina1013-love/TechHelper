@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "mekanism:jetpack", "required": false },
+    { "id": "mekanism:jetpack_armored", "required": false }
+  ]
+}

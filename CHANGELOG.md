@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.7.0] - 2027-01-01
+
+- Reverted dynamic canteen nutrition (fixed `canteenFoodNutrition` again); removed the interface overwrite mixins.
+- Added Curios `back` slot tags for `mekanism:jetpack` and `mekanism:jetpack_armored` (optional entries).
+
 ## [1.6.0] - 2026-12-31
 
 - Dynamic canteen food view: nutrition follows the remaining nutritional paste (min of config cap and

@@ -18,8 +18,7 @@ public final class MekanismMixinPlugin implements IMixinConfigPlugin {
     private static final java.util.Set<String> MEKANISM_ONLY_MIXINS = java.util.Set.of(
             "com.techhelper.mixin.ItemMixin",
             "com.techhelper.mixin.ItemCanteenMixin",
-            "com.techhelper.mixin.EjectorMixin",
-            "com.techhelper.mixin.IItemExtensionMixin");
+            "com.techhelper.mixin.EjectorMixin");
     private boolean mekanismPresent;
 
     @Override

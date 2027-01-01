@@ -30,9 +30,16 @@ CI 只保证编译、jar 结构与 mixin refmap 正确；下面这些步骤用�
    - 餐壶仍在背包里，只是营养膏量减少（不会被吃掉一个）；
    - 餐壶空了以后不再触发喂食，也不会被删除。
 5. 创造模式 / 饱食度满时：不应触发喂食。
-6. 动态 nutrition 检查：用指令/容器把餐壶里的营养膏调到很少（例如 100 mB = 2 点饥饿值，`/techhelper status` 之外可用 Mekanism 的储罐界面查看），把饱食度降到只缺 1–2 点（HALF 档）：喂食升级应在缺口 ≥ `nutrition / 2` 时就开始喂（100 mB → nutrition 2 → 缺 1 点即喂），而不是等到缺 10 点；营养膏不足 50 mB（nutrition 0）时不应再触发喂食。
-7. 关掉配置 `features.enableCanteenFeedingBridge`（或卸载 Mekanism）：餐壶恢复原样，喂食升级的过滤槽不收餐壶，游戏不崩。
-8. 1.20.1 额外检查日志：若 Mekanism 未安装，不应出现 mixin 找不到目标的报错（mixin 由 `MekanismMixinPlugin` 跳过）。
+6. 关掉配置 `features.enableCanteenFeedingBridge`（或卸载 Mekanism）：餐壶恢复原样，喂食升级的过滤槽不收餐壶，游戏不崩。
+7. 1.20.1 额外检查日志：若 Mekanism 未安装，不应出现 mixin 找不到目标的报错（mixin 由 `MekanismMixinPlugin` 跳过）。
+
+## Curios 饰品栏 × Mekanism 喷气背包
+
+1. 同时安装 Mekanism 与 Curios（1.20.1 / 1.21.1 各自对应版本），打开 Curios 界面应能看到 `back`（背部）槽位。
+2. 把 `mekanism:jetpack`（喷气背包）和 `mekanism:jetpack_armored`（装甲喷气背包）拖进背部饰品栏：应能放入。
+3. 放入后按空格应能起飞/悬停（Mekanism 自带 Curios 飞行逻辑），HUD 与背部渲染正常；从饰品栏取出应停止飞行。
+4. 不装 Curios 或 Mekanism 时启动：日志不应出现标签或物品缺失报错（标签条目带 `required: false`）。
+5. 其它槽位：用数据包在 `data/curios/tags/items/body.json`（1.21.1 为 `tags/item/body.json`）追加两个物品 id，应能放到 body 槽位。
 
 ## 配置
 

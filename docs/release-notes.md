@@ -1,3 +1,18 @@
+# Tech Helper 1.7.0
+
+## Changes
+
+- **Removed the dynamic canteen nutrition** (reverted the 1.6.0 change): Mekanism's canteen restores
+  `min(20 - foodLevel, paste / mbPerFood)` per drink, so the hungrier the player is, the more one drink
+  restores; a nutrition value derived from the remaining paste was meaningless for the feeding upgrade's
+  "when to feed" check. The synthetic food view is back to the fixed, configurable `canteenFoodNutrition`
+  (1-40, default 20), and the `IForgeItemMixin` / `IItemExtensionMixin` interface overwrites are removed.
+- **Curios support for Mekanism's two jetpacks**: added `curios:back` item tag entries for
+  `mekanism:jetpack` and `mekanism:jetpack_armored` (`data/curios/tags/items/back.json` on 1.20.1,
+  `data/curios/tags/item/back.json` on 1.21.1, entries marked `required: false`). Mekanism already reads
+  jetpacks from Curios slots for flight/HUD and renders them, so no code or mixin is needed - the missing
+  piece was only the slot-assignment tag.
+
 # Tech Helper 1.6.0
 
 ## New

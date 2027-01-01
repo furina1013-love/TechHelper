@@ -5,8 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.techhelper.mixin.MekanismMixinPlugin",
   "mixins": [
-    "EjectorMixin",
-    "IItemExtensionMixin"
+    "EjectorMixin"
   ],
   "injectors": {
     "defaultRequire": 1
