@@ -1,3 +1,21 @@
 {
-  "mod.tech_helper.name": "科技辅助"
+  "mod.tech_helper.name": "科技辅助",
+  "tech_helper.configuration.title": "科技辅助 配置",
+  "tech_helper.configuration.section.tech_helper.common.toml": "通用",
+  "tech_helper.configuration.section.tech_helper.common.toml.title": "科技辅助 通用配置",
+  "tech_helper.configuration.features": "功能开关",
+  "tech_helper.configuration.enableFluxDustCrafting": "通量粉尘工作台配方",
+  "tech_helper.configuration.enableFluxDustCrafting.tooltip": "加载通量粉尘工作台配方：8 个红石粉围住 1 个黑曜石 → 8 个通量粉尘，黑曜石不消耗。需要安装 Flux Networks。",
+  "tech_helper.configuration.enableCanteenFeedingBridge": "餐壶喂食升级桥接",
+  "tech_helper.configuration.enableCanteenFeedingBridge.tooltip": "让精妙背包的喂食升级把 Mekanism 餐壶当作食物（过滤槽可放入）；实际吃多少、扣多少营养膏仍由 Mekanism 决定。",
+  "tech_helper.configuration.canteenFoodNutrition": "餐壶食物营养值",
+  "tech_helper.configuration.canteenFoodNutrition.tooltip": "喂食升级看到的餐壶合成 nutrition（1–40，默认 20）。HALF 档在饥饿缺口 ≥ nutrition/2 时开始喂；实际回复量由 Mekanism 的 finishUsingItem 计算（越饿回得越多）。",
+  "tech_helper.configuration.enableFastMekanismItemOutput": "Mekanism 机器每 tick 输出物品",
+  "tech_helper.configuration.enableFastMekanismItemOutput.tooltip": "让所有 Mekanism 机器的物品自动输出尝试从每 10 tick 一次变成每 tick 一次；每次输出量仍由 Mekanism 自己的 outputItems() 决定。",
+  "tech_helper.configuration.mekanismItemOutputInterval": "快速输出间隔（tick）",
+  "tech_helper.configuration.mekanismItemOutputInterval.tooltip": "快速输出开启时两次输出尝试的间隔：1 = 每 tick，10 = Mekanism 原版节奏。",
+  "tech_helper.configuration.disableNarratorHotkey": "禁用复述模式快捷键（Ctrl+B）",
+  "tech_helper.configuration.disableNarratorHotkey.tooltip": "客户端：屏蔽原版 Ctrl+B 切换复述模式（Narrator）的快捷键，防止误触；输入框（如书本编辑）里的 Ctrl+B 仍然放行。",
+  "tech_helper.configuration.disableHitboxHotkey": "禁用 F3+B 碰撞箱切换",
+  "tech_helper.configuration.disableHitboxHotkey.tooltip": "客户端：屏蔽原版 F3+B 切换碰撞箱显示的调试快捷键（F3+B 是碰撞箱，不是复述模式）。"
 }

@@ -1,3 +1,21 @@
 {
-  "mod.tech_helper.name": "Tech Helper"
+  "mod.tech_helper.name": "Tech Helper",
+  "tech_helper.configuration.title": "Tech Helper Configuration",
+  "tech_helper.configuration.section.tech_helper.common.toml": "Common",
+  "tech_helper.configuration.section.tech_helper.common.toml.title": "Tech Helper Common Settings",
+  "tech_helper.configuration.features": "Features",
+  "tech_helper.configuration.enableFluxDustCrafting": "Flux Dust crafting recipe",
+  "tech_helper.configuration.enableFluxDustCrafting.tooltip": "Loads the Flux Dust crafting recipe: 8 redstone around 1 obsidian -> 8 flux dust; the obsidian is not consumed. Requires Flux Networks.",
+  "tech_helper.configuration.enableCanteenFeedingBridge": "Canteen feeding bridge",
+  "tech_helper.configuration.enableCanteenFeedingBridge.tooltip": "Lets the Sophisticated Backpacks feeding upgrade treat the Mekanism Canteen as food (filter slot accepts it; actual paste use stays with Mekanism).",
+  "tech_helper.configuration.canteenFoodNutrition": "Canteen food nutrition",
+  "tech_helper.configuration.canteenFoodNutrition.tooltip": "Synthetic nutrition (1-40, default 20) the feeding upgrade sees for the canteen. HALF feeds once missing hunger reaches nutrition / 2; how much is actually restored is decided by Mekanism's finishUsingItem.",
+  "tech_helper.configuration.enableFastMekanismItemOutput": "Fast Mekanism item output",
+  "tech_helper.configuration.enableFastMekanismItemOutput.tooltip": "Every Mekanism machine tries to eject items every tick instead of every 10 ticks. The amount per ejection stays what Mekanism's outputItems() pushes.",
+  "tech_helper.configuration.mekanismItemOutputInterval": "Fast output interval (ticks)",
+  "tech_helper.configuration.mekanismItemOutputInterval.tooltip": "Ticks between eject attempts while fast output is enabled: 1 = every tick, 10 = Mekanism's own cadence.",
+  "tech_helper.configuration.disableNarratorHotkey": "Disable narrator hotkey (Ctrl+B)",
+  "tech_helper.configuration.disableNarratorHotkey.tooltip": "Client-side: blocks the vanilla Ctrl+B narrator toggle so it cannot be triggered accidentally. Ctrl+B in text boxes (e.g. book editing) still works.",
+  "tech_helper.configuration.disableHitboxHotkey": "Disable F3+B hitbox toggle",
+  "tech_helper.configuration.disableHitboxHotkey.tooltip": "Client-side: blocks the vanilla F3+B debug hitbox toggle (F3+B toggles hitboxes, not the narrator)."
 }

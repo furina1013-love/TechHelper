@@ -69,6 +69,8 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 | `features.disableNarratorHotkey` | `true` | 客户端：屏蔽原版 Ctrl+B 切换复述模式（Narrator）的快捷键，防止误触 |
 | `features.disableHitboxHotkey` | `false` | 客户端：屏蔽原版 F3+B 切换碰撞箱显示的调试快捷键（F3+B 是碰撞箱，不是复述模式） |
 
+配置界面（NeoForge 自带 ConfigurationScreen / 移植版配置界面）里的名称与提示通过语言文件显示中文：每个配置项都设置了显式翻译键 `tech_helper.configuration.<选项名>`，提示键为 `<键>.tooltip`，分组键为 `tech_helper.configuration.features`，标题键为 `tech_helper.configuration.title`、`tech_helper.configuration.section.tech_helper.common.toml.title`；`zh_cn` / `en_us` 均已提供。配置文件本身的注释也是中英双语（中文在前）。
+
 配置未加载时开关按 `true` 处理，未知选项也按 `true`，不会让配方包加载报错。
 
 #### 5. Curios 饰品栏支持 Mekanism 喷气背包（Curios 可选）
@@ -116,8 +118,8 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.8.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.8.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.8.1.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.8.1.jar
 ```
 
 ## 验证 / Testing
@@ -128,7 +130,7 @@ cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.8.0.jar
 
 ```sh
 python3 tools/pull_release.py            # 拉取 latest release 到 dist/
-python3 tools/pull_release.py v1.8.0     # 拉取指定 tag
+python3 tools/pull_release.py v1.8.1     # 拉取指定 tag
 ```
 
 脚本用 GitHub Release API 下载两个 jar 并写 `dist/SHA256SUMS.txt`（凭据读 `../_private/tokens/githubtoken.txt` 或环境变量 `GITHUB_TOKEN`）。`dist/` 不入库。

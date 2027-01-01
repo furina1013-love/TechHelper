@@ -1,3 +1,15 @@
+# Tech Helper 1.8.1
+
+## New
+
+- **Config screen localization**: every config option now has an explicit translation key
+  (`tech_helper.configuration.<option>`, tooltip `<key>.tooltip`) and the `zh_cn` / `en_us` language files
+  provide names and tooltips for the config screen (NeoForge's built-in ConfigurationScreen and ports).
+  Also added the screen title / section keys (`tech_helper.configuration.title`,
+  `tech_helper.configuration.section.tech_helper.common.toml[.title]`) and the `features` group label.
+- Config file comments are now bilingual (Chinese first, then English), so the raw
+  `config/tech_helper-common.toml` is readable in Chinese too.
+
 # Tech Helper 1.8.0
 
 ## New

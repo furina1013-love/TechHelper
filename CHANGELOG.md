@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.8.1] - 2027-01-01
+
+- Added zh_cn / en_us config translations (explicit `tech_helper.configuration.*` keys + tooltips).
+- Config comments are bilingual (Chinese + English).
+
 ## [1.8.0] - 2027-01-01
 
 - Added client-side `disableNarratorHotkey` (default true): blocks the vanilla Ctrl+B narrator toggle.

@@ -49,6 +49,12 @@ CI 只保证编译、jar 结构与 mixin refmap 正确；下面这些步骤用�
 4. 可选：把 `disableHitboxHotkey` 改为 `true` 后按 F3+B，碰撞箱显示不应再切换（默认 `false`，F3+B 保持原样）。
 5. 专用服务器上不加载这两个客户端 mixin，服务端日志不应出现 `KeyboardHandler` 相关报错。
 
+## 配置界面中文
+
+1. 打开配置界面（NeoForge 自带 ConfigurationScreen 或其 Forge 移植版），进入「科技辅助」的通用配置：分组应显示「功能开关」，各选项应显示中文名称（如「通量粉尘工作台配方」「餐壶喂食升级桥接」「Mekanism 机器每 tick 输出物品」「禁用复述模式快捷键（Ctrl+B）」），悬停提示为中文说明。
+2. 检查 `config/tech_helper-common.toml`：注释应为中英双语（中文在前），键名与默认值不变。
+3. 把游戏语言切到 English：同一配置界面应显示英文名称与提示（`en_us` 已提供）。
+
 ## 配置
 
 - 配置文件路径：`config/tech_helper-common.toml`（两版一致，Forge / NeoForge 通用命名）。
