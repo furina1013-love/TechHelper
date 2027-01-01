@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.8.0] - 2027-01-01
+
+- Added client-side `disableNarratorHotkey` (default true): blocks the vanilla Ctrl+B narrator toggle.
+- Added optional `disableHitboxHotkey` (default false): blocks the F3+B debug hitbox toggle.
+
 ## [1.7.0] - 2027-01-01
 
 - Reverted dynamic canteen nutrition (fixed `canteenFoodNutrition` again); removed the interface overwrite mixins.

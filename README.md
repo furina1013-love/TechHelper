@@ -66,6 +66,8 @@ Mekanism 机器的物品自动输出由 `TileComponentEjector` 控制：`tickSer
 | `features.canteenFoodNutrition` | `20` | 餐壶合成食物视图的 nutrition（1–40）。喂食升级的 HALF 档按 `nutrition / 2` 的饥饿缺口开始喂 |
 | `features.enableFastMekanismItemOutput` | `true` | 所有 Mekanism 机器每 tick 尝试输出一次物品（每次输出量仍按 Mekanism 的 `outputItems()`） |
 | `features.mekanismItemOutputInterval` | `1` | 快速输出开启时两次输出尝试的间隔（1–10 tick）。1 = 每 tick，10 = Mekanism 原版节奏 |
+| `features.disableNarratorHotkey` | `true` | 客户端：屏蔽原版 Ctrl+B 切换复述模式（Narrator）的快捷键，防止误触 |
+| `features.disableHitboxHotkey` | `false` | 客户端：屏蔽原版 F3+B 切换碰撞箱显示的调试快捷键（F3+B 是碰撞箱，不是复述模式） |
 
 配置未加载时开关按 `true` 处理，未知选项也按 `true`，不会让配方包加载报错。
 
@@ -77,6 +79,15 @@ Mekanism 自己的喷气背包（`mekanism:jetpack`、`mekanism:jetpack_armored`
 - 标签条目写成 `{ "id": "...", "required": false }`，没装 Mekanism 或 Curios 时不报错、无副作用；不影响原版胸甲槽位佩戴；
 - Curios 是从物品标签读取槽位归属的（`curios:<槽位>`），所以放进背部饰品栏后，飞行/悬停、HUD、渲染都直接走 Mekanism 原有逻辑，本模组不需要额外 mixin；
 - 想放到其它槽位（如 `body`）可用数据包在 `data/curios/tags/.../body.json` 里追加同样的条目。
+
+### 6. 屏蔽复述模式快捷键（客户端，默认开启）
+
+原版「复述模式」（Narrator）的切换键是 **Ctrl+B**（F3+B 是切换碰撞箱显示，两者不同）。本模组在客户端用 mixin 拦截 `KeyboardHandler.keyPress`：
+
+- `features.disableNarratorHotkey`（默认 `true`）：当原版本会触发复述切换时（Ctrl+B、复述可用、1.21.1 还要求原版「复述模式快捷键」选项开启、且没有聚焦可输入文本的 EditBox），直接取消这次按键；
+- 保留原版对 EditBox 的放行（例如书本编辑里 Ctrl+B 加粗仍然有效）；
+- `features.disableHitboxHotkey`（默认 `false`）：可选屏蔽 F3+B 碰撞箱切换，需要时再打开；
+- 这两个 mixin 在 mixin 配置的 `client` 列表里，只在客户端加载，服务端不受影响。
 
 ### 模组图标
 
@@ -105,8 +116,8 @@ Flux Networks、Mekanism、Sophisticated Core 全部是可选的：
 本地手动构建（可选）：
 
 ```sh
-cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.7.0.jar
-cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.7.0.jar
+cd 1.20.1-forge && ./gradlew build      # -> build/libs/tech_helper-1.8.0.jar
+cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.8.0.jar
 ```
 
 ## 验证 / Testing
@@ -117,7 +128,7 @@ cd 1.21.1-neoforge && ./gradlew build   # -> build/libs/tech_helper-1.7.0.jar
 
 ```sh
 python3 tools/pull_release.py            # 拉取 latest release 到 dist/
-python3 tools/pull_release.py v1.7.0     # 拉取指定 tag
+python3 tools/pull_release.py v1.8.0     # 拉取指定 tag
 ```
 
 脚本用 GitHub Release API 下载两个 jar 并写 `dist/SHA256SUMS.txt`（凭据读 `../_private/tokens/githubtoken.txt` 或环境变量 `GITHUB_TOKEN`）。`dist/` 不入库。

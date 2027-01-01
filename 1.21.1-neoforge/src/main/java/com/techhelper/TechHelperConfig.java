@@ -13,6 +13,8 @@ public final class TechHelperConfig {
     private static final ModConfigSpec.IntValue CANTEEN_FOOD_NUTRITION;
     private static final ModConfigSpec.BooleanValue ENABLE_FAST_MEKANISM_ITEM_OUTPUT;
     private static final ModConfigSpec.IntValue MEKANISM_ITEM_OUTPUT_INTERVAL;
+    private static final ModConfigSpec.BooleanValue DISABLE_NARRATOR_HOTKEY;
+    private static final ModConfigSpec.BooleanValue DISABLE_HITBOX_HOTKEY;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -32,6 +34,12 @@ public final class TechHelperConfig {
         MEKANISM_ITEM_OUTPUT_INTERVAL = builder
                 .comment("Ticks between item eject attempts (1-10) while enableFastMekanismItemOutput is on. 1 = every tick, 10 = Mekanism's own cadence.")
                 .defineInRange("mekanismItemOutputInterval", 1, 1, 10);
+        DISABLE_NARRATOR_HOTKEY = builder
+                .comment("Client-side: block the vanilla Ctrl+B narrator toggle hotkey so it cannot be triggered accidentally.")
+                .define("disableNarratorHotkey", true);
+        DISABLE_HITBOX_HOTKEY = builder
+                .comment("Client-side: block the vanilla F3+B debug hitbox toggle hotkey (F3+B toggles hitboxes, not the narrator).")
+                .define("disableHitboxHotkey", false);
         builder.pop();
         SPEC = builder.build();
     }
@@ -73,6 +81,22 @@ public final class TechHelperConfig {
             return MEKANISM_ITEM_OUTPUT_INTERVAL.get();
         } catch (RuntimeException ex) {
             return 1;
+        }
+    }
+
+    public static boolean disableNarratorHotkey() {
+        try {
+            return DISABLE_NARRATOR_HOTKEY.get();
+        } catch (RuntimeException ex) {
+            return true;
+        }
+    }
+
+    public static boolean disableHitboxHotkey() {
+        try {
+            return DISABLE_HITBOX_HOTKEY.get();
+        } catch (RuntimeException ex) {
+            return false;
         }
     }
 

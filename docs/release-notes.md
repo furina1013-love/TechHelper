@@ -1,3 +1,17 @@
+# Tech Helper 1.8.0
+
+## New
+
+- **Narrator hotkey disabled by default** (`features.disableNarratorHotkey`, client-side): the vanilla
+  Ctrl+B narrator toggle is cancelled by a client mixin on `KeyboardHandler.keyPress` whenever vanilla
+  would actually toggle the narrator (narrator available, and on 1.21.1 the vanilla "Narrator Hotkey"
+  accessibility option enabled). Ctrl+B still reaches an EditBox that can consume input (e.g. bold in the
+  book editor). Set the option to `false` to restore vanilla behaviour.
+- Optional `features.disableHitboxHotkey` (default `false`): also blocks the F3+B debug hitbox toggle
+  (note: F3+B toggles hitboxes, not the narrator).
+- Both mixins live in the `client` list of `tech_helper.mixins.json`, so they are never loaded on a
+  dedicated server.
+
 # Tech Helper 1.7.0
 
 ## Changes

@@ -7,6 +7,10 @@
   "mixins": [
     "EjectorMixin"
   ],
+  "client": [
+    "NarratorHotkeyMixin",
+    "DebugHitboxMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

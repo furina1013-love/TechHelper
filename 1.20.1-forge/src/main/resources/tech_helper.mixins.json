@@ -10,6 +10,10 @@
     "ItemCanteenMixin",
     "EjectorMixin"
   ],
+  "client": [
+    "NarratorHotkeyMixin",
+    "DebugHitboxMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

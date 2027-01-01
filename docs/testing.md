@@ -41,6 +41,14 @@ CI 只保证编译、jar 结构与 mixin refmap 正确；下面这些步骤用�
 4. 不装 Curios 或 Mekanism 时启动：日志不应出现标签或物品缺失报错（标签条目带 `required: false`）。
 5. 其它槽位：用数据包在 `data/curios/tags/items/body.json`（1.21.1 为 `tags/item/body.json`）追加两个物品 id，应能放到 body 槽位。
 
+## 复述模式快捷键屏蔽（客户端）
+
+1. 默认配置（`disableNarratorHotkey = true`）下，游戏内按 Ctrl+B：不应切换复述模式（不弹复述开启/关闭提示、不出语音）；1.21.1 中即使原版「辅助功能 → 复述模式快捷键」开着也一样。
+2. 打开书本编辑界面并聚焦文本框，按 Ctrl+B：加粗/取消加粗应仍然有效（本模组放行了可输入文本的 EditBox）。
+3. 把 `disableNarratorHotkey` 改为 `false` 并重载配置后，Ctrl+B 应恢复原版切换复述模式的行为。
+4. 可选：把 `disableHitboxHotkey` 改为 `true` 后按 F3+B，碰撞箱显示不应再切换（默认 `false`，F3+B 保持原样）。
+5. 专用服务器上不加载这两个客户端 mixin，服务端日志不应出现 `KeyboardHandler` 相关报错。
+
 ## 配置
 
 - 配置文件路径：`config/tech_helper-common.toml`（两版一致，Forge / NeoForge 通用命名）。
